@@ -46,7 +46,7 @@
   "step6_desc": "Pro přesnou kalkulaci s dotacemi NZÚ nám zanechte kontakt. Ozve se vám náš specialista do 24 hodin.",
   "step6_label_jmeno": "Jméno a příjmení *",
   "step6_placeholder_jmeno": "Jan Novák",
-  "step6_label_telefon": "Telefon *",
+  "step6_label_telefon": "Telefon",
   "step6_placeholder_telefon": "+420 777 000 111",
   "step6_label_email": "E-mail *",
   "step6_placeholder_email": "jan@example.cz",

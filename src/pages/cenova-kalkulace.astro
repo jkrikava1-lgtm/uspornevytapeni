@@ -189,7 +189,7 @@ import data from '../data/cenova-kalkulace.json';
             </div>
             <div>
               <label class="block text-sm font-semibold text-charcoal-800 mb-2">{data.step6_label_telefon}</label>
-              <input type="tel" id="f-telefon" required autocomplete="tel" placeholder={data.step6_placeholder_telefon} class="w-full px-4 py-3 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors" />
+              <input type="tel" id="f-telefon" autocomplete="tel" placeholder={data.step6_placeholder_telefon} class="w-full px-4 py-3 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors" />
             </div>
           </div>
           <div>
@@ -378,7 +378,7 @@ import data from '../data/cenova-kalkulace.json';
     const souhlas = (document.getElementById('f-souhlas') as HTMLInputElement).checked;
     const errorEl = document.getElementById('form-error')!;
     errorEl.classList.add('hidden');
-    if (!jmeno || !email || !telefon) {
+    if (!jmeno || !email) {
       errorEl.textContent = errorEl.dataset.errorRequired || '';
       errorEl.classList.remove('hidden');
       return;
