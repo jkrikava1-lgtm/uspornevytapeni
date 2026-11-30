@@ -167,7 +167,19 @@ import data from '../data/cenova-kalkulace.json';
       <!-- STEP 6 -->
       <div id="step-6" class="step-panel hidden">
         <button class="back-btn" data-target="5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg> {data.back_button}</button>
-        <h2 class="text-2xl font-extrabold text-charcoal-900 mb-2 mt-4">{data.step6_title}</h2>
+
+        <!-- Cenový odhad -->
+        <div class="mt-5 mb-7 p-5 rounded-xl bg-brand-50 border border-brand-200">
+          <p class="text-xs font-semibold text-brand-600 uppercase tracking-widest mb-2">{data.step6_price_label}</p>
+          <p id="price-range" class="text-3xl font-extrabold text-charcoal-900 mb-1">—</p>
+          <p id="price-note" class="text-sm text-charcoal-500 mb-3"></p>
+          <div class="flex items-center gap-2 text-sm text-charcoal-600 bg-white/80 rounded-lg px-3 py-2 border border-brand-100">
+            <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span>{data.step6_nzu_text}</span>
+          </div>
+        </div>
+
+        <h2 class="text-2xl font-extrabold text-charcoal-900 mb-2">{data.step6_title}</h2>
         <p class="text-charcoal-500 text-sm mb-8">{data.step6_desc}</p>
         <div class="space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -186,7 +198,7 @@ import data from '../data/cenova-kalkulace.json';
           </div>
           <div>
             <label class="block text-sm font-semibold text-charcoal-800 mb-2">{data.step6_label_obec}</label>
-            <input type="text" id="f-obec" required autocomplete="address-level2" placeholder={data.step6_placeholder_obec} class="w-full px-4 py-3 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors" />
+            <input type="text" id="f-obec" autocomplete="address-level2" placeholder={data.step6_placeholder_obec} class="w-full px-4 py-3 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors" />
           </div>
           <div class="flex items-start gap-3 pt-2">
             <input type="checkbox" id="f-souhlas" class="mt-1 w-4 h-4 accent-brand-500 flex-shrink-0" />
@@ -248,6 +260,23 @@ import data from '../data/cenova-kalkulace.json';
   // Každý krok hlásíme jen jednou za návštěvu, i když se člověk vrátí tlačítkem zpět.
   const odeslaneKroky = new Set<number>();
 
+  const CENY: Record<string, { cena: string; poznamka: string }> = {
+    'Vzduch-voda':                   { cena: 'od 309 000 Kč', poznamka: 'cena na klíč s montáží a zásobníkem' },
+    'Voda-voda':                     { cena: 'od 379 000 Kč', poznamka: 'cena na klíč, cena studny není zahrnuta' },
+    'Země-voda, vrt':                { cena: 'od 409 000 Kč', poznamka: 'cena na klíč, vrt zvlášť (cca 2 000–2 500 Kč/m)' },
+    'Země-voda, plošný kolektor':    { cena: 'od 409 000 Kč', poznamka: 'cena na klíč včetně výkopových prací' },
+    'Nevím':                         { cena: 'od 309 000 Kč', poznamka: 'závisí na zvoleném typu tepelného čerpadla' },
+  };
+
+  function updatePricePreview() {
+    const typ = answers['typ_tc'] || 'Nevím';
+    const data = CENY[typ] || CENY['Nevím'];
+    const rangeEl = document.getElementById('price-range');
+    const noteEl = document.getElementById('price-note');
+    if (rangeEl) rangeEl.textContent = data.cena;
+    if (noteEl) noteEl.textContent = data.poznamka;
+  }
+
   function showStep(n: number) {
     document.querySelectorAll('.step-panel').forEach(el => el.classList.add('hidden'));
     const el = document.getElementById(`step-${n}`);
@@ -267,6 +296,7 @@ import data from '../data/cenova-kalkulace.json';
       odeslaneKroky.add(n);
       uvTrack('kalkulace_krok_' + n, { krok: n });
     }
+    if (n === 6) updatePricePreview();
     // Po odpovědi nescrollujeme na začátek stránky – tam je jen hero a člověk
     // musí znovu hledat otázku. Měření v Clarity na tom ukazovalo 172 mrtvých
     // a 79 zuřivých kliků do hera. Místo toho posuneme na ukazatel kroku tak,
@@ -348,7 +378,7 @@ import data from '../data/cenova-kalkulace.json';
     const souhlas = (document.getElementById('f-souhlas') as HTMLInputElement).checked;
     const errorEl = document.getElementById('form-error')!;
     errorEl.classList.add('hidden');
-    if (!jmeno || !email || !telefon || !obec) {
+    if (!jmeno || !email || !telefon) {
       errorEl.textContent = errorEl.dataset.errorRequired || '';
       errorEl.classList.remove('hidden');
       return;
