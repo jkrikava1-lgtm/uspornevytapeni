@@ -7,7 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "predeploy": "node -e \"const{execSync}=require('child_process');const u=execSync('/usr/local/bin/vercel whoami 2>&1').toString().trim();if(u!=='fajnpracevnovaci-oss'){console.error('\\n ŠPATNÝ VERCEL ÚČET: '+u+'\\n Očekáváno: fajnpracevnovaci-oss\\n Spusť: /usr/local/bin/vercel logout && /usr/local/bin/vercel login\\n');process.exit(1);}console.log('✓ Vercel účet OK: '+u);\"",
+    "predeploy": "node -e \"const{execSync}=require('child_process');const u=execSync('/usr/local/bin/vercel whoami 2>&1').toString().trim();if(u!=='jkrikava1-9335'){console.error('\\n ŠPATNÝ VERCEL ÚČET: '+u+'\\n Očekáváno: jkrikava1-9335\\n Spusť: /usr/local/bin/vercel logout && /usr/local/bin/vercel login\\n');process.exit(1);}console.log('✓ Vercel účet OK: '+u);\"",
     "deploy": "/usr/local/bin/vercel --prod"
   },
   "dependencies": {
