@@ -36,6 +36,8 @@ V té zóně nesmí být:
 - kanalizační vpusti a svody dešťové vody
 - zásuvky, vypínače a jiná elektroinstalace
 
+> **Nevíte, jestli váš pozemek propanu vyhovuje?** Posoudíme to zdarma při první konzultaci - [napište nám](/poptavka) nebo zavolejte, posouzení trvá pár minut.
+
 Důvod je jednoduchý: propan je těžší než vzduch. Kdyby unikl, stekl by po zemi a každým otvorem by zatekl do domu - proto se jednotka nesmí postavit nad sklepní okno ani vedle vpusti.
 
 Fotka u tohoto článku ukazuje reálnou instalaci: jednotka stojí těsně u zdi, přímo pod okny a kousek od otvoru do sklepa. S chladivem R410A je to naprosto v pořádku. S propanem by se pro ni muselo hledat jiné místo.

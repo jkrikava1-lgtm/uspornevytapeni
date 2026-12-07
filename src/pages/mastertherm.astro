@@ -114,10 +114,10 @@ const icons: Record<string, string> = {
   <!-- ═══ PROČ MASTER THERM / PROČ OD NÁS ═══ -->
   <section class="py-14">
     <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl lg:text-4xl font-extrabold text-charcoal-900 mb-4">{mt.why_headline}</h2>
+      <h2 id="znacka" class="text-3xl lg:text-4xl font-extrabold text-charcoal-900 mb-4 scroll-mt-24">{mt.why_headline}</h2>
       <p class="text-lg text-charcoal-500 leading-relaxed max-w-3xl">{mt.why_intro}</p>
 
-      <div class="text-brand-500 text-sm font-bold uppercase tracking-wider mt-12 mb-5">{mt.why_brand_label}</div>
+      <div class="text-charcoal-500 text-xs font-bold uppercase tracking-wider mt-12 mb-5">{mt.why_brand_label}</div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {mt.why_brand_cards.map(card => (
           <div class="bg-gray-50 rounded-xl p-7 border border-gray-200">
@@ -132,7 +132,7 @@ const icons: Record<string, string> = {
         ))}
       </div>
 
-      <div class="text-brand-500 text-sm font-bold uppercase tracking-wider mt-12 mb-5">{mt.why_us_label}</div>
+      <div class="text-charcoal-500 text-xs font-bold uppercase tracking-wider mt-12 mb-5">{mt.why_us_label}</div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {mt.why_us_cards.map(card => (
           <div class="bg-gray-50 rounded-xl p-7 border border-gray-200">

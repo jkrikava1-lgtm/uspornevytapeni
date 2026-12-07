@@ -20,6 +20,25 @@ const odCeny = cenyTypu[0]?.text ?? '';
     breadcrumb={[{ label: 'Cena', href: '/cena' }]}
   />
 
+  <!-- Rychlé kotvy pro přeskočení na typ čerpadla – omezuje quickbacky -->
+  <div class="bg-white border-b border-gray-200 sticky top-16 lg:top-[72px] z-30">
+    <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex gap-1 overflow-x-auto scrollbar-none py-3 -mb-px">
+        {data.typy.map((t: any) => (
+          <a href={`#${t.anchor}`}
+             class="flex-shrink-0 inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-charcoal-700 hover:text-brand-500 hover:bg-brand-50 rounded-lg transition-colors whitespace-nowrap">
+            {t.typ}
+          </a>
+        ))}
+        <a href="/cenova-kalkulace" data-place="cena-quick-nav"
+           class="flex-shrink-0 ml-auto inline-flex items-center gap-1.5 px-4 py-2 bg-brand-500 hover:bg-brand-600 text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap">
+          {data.typy_cta}
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <section class="pt-10 pb-6 lg:pt-12 lg:pb-6">
     <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8">
 
