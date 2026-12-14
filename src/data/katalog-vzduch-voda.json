@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Katalog - Vzduch-voda",
-    "description": "Kompletní katalog tepelných čerpadel vzduch-voda Master Therm. BoxAir Inverter, Split, Split Combi a velké objekty. Výkony, COP, technické listy."
+    "description": "Kompletní katalog tepelných čerpadel vzduch-voda MasterTherm. BoxAir Inverter P (R290), BoxAir Inverter Split, EasyMaster Z. Kompaktní i splitová provedení."
   },
   "hero": {
     "title": "Katalog vzduch-voda",
@@ -38,16 +38,12 @@
   "quickNavLabel": "Produktové řady",
   "quickNav": [
     {
-      "label": "BoxAir Inverter P",
-      "anchor": "#boxair-inverter-p"
+      "label": "Kompaktní",
+      "anchor": "#kompaktni"
     },
     {
-      "label": "BoxAir Inverter Split",
-      "anchor": "#boxair-split"
-    },
-    {
-      "label": "Velké objekty",
-      "anchor": "#velke-objekty"
+      "label": "Splitová",
+      "anchor": "#splitova"
     }
   ],
   "tableHeaders": {
@@ -59,11 +55,11 @@
   "copFootnote": "* COP (Coefficient of Performance) = poměr vyrobeného tepla k spotřebované elektřině. Např. COP 4,7 znamená, že z 1 kWh elektřiny získáte 4,7 kWh tepla. Uvedené hodnoty platí pro podmínky A7W35 (venkovní teplota 7 °C, výstupní voda 35 °C), při 60 Hz.",
   "sections": [
     {
-      "id": "boxair-inverter-p",
+      "id": "kompaktni",
       "number": 1,
       "numberStyle": "white",
-      "title": "BoxAir Inverter P",
-      "subtitle": "Propanové (R290) · 2-50 kW",
+      "title": "Kompaktní tepelná čerpadla",
+      "subtitle": "R290 a R410 · 2-50 kW",
       "bannerImage": "/images/produkty/boxair-inverter-p-banner.webp",
       "bannerGradient": "from-green-700 to-green-900",
       "bannerOverlay": "from-green-800 via-green-800/80",
@@ -71,14 +67,14 @@
       "productImages": [
         "/images/produkty/baip.webp"
       ],
-      "description": "BoxAir Inverter P je propanová řada tepelných čerpadel vzduch-voda s chladivem R290. Přírodní chladivo s minimálním dopadem na životní prostředí (GWP = 3). Celoaluminiová skříň, barva antracit RAL 7016. Max. teplota topné vody 75 °C, provoz při venkovních teplotách od −20 do +40 °C.",
+      "description": "Kompaktní tepelná čerpadla vzduch-voda v monoblokovém provedení – vše v jedné venkovní skříni. Řada BoxAir Inverter P pracuje s přírodním chladivem R290 (propan, GWP = 3), dosahuje energetické třídy A+++ a teploty topné vody až 75 °C. Pro výkony od 30 kW je k dispozici BoxAir 75Z s chladivem R410.",
       "features": [
-        "přírodní chladivo R290 (propan) - GWP = 3, ekologicky šetrné",
-        "max. teplota topné vody 75 °C - vhodné i pro radiátorové systémy",
-        "energetická třída A+++ u všech modelů"
+        "přírodní chladivo R290 (propan) – GWP = 3, ekologicky šetrné",
+        "max. teplota topné vody 75 °C – vhodné i pro radiátorové systémy",
+        "výkon 2-50 kW – od malých rodinných domů po velké budovy"
       ],
       "showPowerGrid": true,
-      "powerGridLabel": "Dostupné výkony",
+      "powerGridLabel": "Dostupné výkony BoxAir Inverter P",
       "powerValues": [
         "2-7 kW",
         "4-14 kW",
@@ -123,14 +119,20 @@
           "vykon": "12-50 kW",
           "cop": "4,7",
           "pdf": "/pdf/BA90IP.pdf"
+        },
+        {
+          "model": "BoxAir 75Z (R410)",
+          "vykon": "30,8 kW",
+          "cop": "4,0",
+          "pdf": "/pdf/BA75Z.pdf"
         }
       ]
     },
     {
-      "id": "boxair-split",
+      "id": "splitova",
       "number": 2,
       "numberStyle": "white",
-      "title": "BoxAir Inverter Split",
+      "title": "Splitová (dělená) tepelná čerpadla",
       "subtitle": "Dělená konstrukce · 7-35 kW",
       "bannerImage": "/images/produkty/boxair-split-banner.webp",
       "bannerGradient": "from-brand-600 to-brand-800",
@@ -139,11 +141,11 @@
       "productImages": [
         "/images/produkty/bai-split.webp"
       ],
-      "description": "BoxAir Inverter Split je tepelné čerpadlo vzduch-voda dělené konstrukce ve výkonu od 7 do 35 kW. Kompresor a ventilátor s plynulou regulací otáček, vestavěný elektrokotel a oběhové čerpadlo, schopnost chlazení a řízení více topných okruhů.",
+      "description": "Splitová tepelná čerpadla vzduch-voda mají oddělenou venkovní a vnitřní jednotku. Venkovní jednotku lze instalovat na střechu, konzoli nebo vzdálenější místo. Vhodná pro větší objekty a kaskádová zapojení.",
       "features": [
+        "dělená konstrukce – venkovní jednotku lze instalovat na střechu nebo konzoli",
         "velmi variabilní systém s možností instalace rozsáhlé výbavy",
-        "v základní verzi řídí 2 nezávislé topné okruhy a okruh ohřevu teplé vody",
-        "vhodné tam, kde je výhodné rozdělit instalaci na dvě části (venkovní jednotka na střeše, konzoli apod.)"
+        "možnost kaskádového zapojení – prakticky neomezený výkon"
       ],
       "showPowerGrid": false,
       "products": [
@@ -158,47 +160,6 @@
           "vykon": "10-35 kW",
           "cop": "4,8",
           "pdf": "/pdf/BA60IS.pdf"
-        }
-      ]
-    },
-    {
-      "id": "velke-objekty",
-      "number": 3,
-      "numberStyle": "white",
-      "title": "Tepelná čerpadla pro velké objekty",
-      "subtitle": "Výkon 10-50 kW · Možnost kaskád",
-      "bannerImage": "/images/produkty/boxair-velke-banner.webp",
-      "bannerGradient": "from-brand-600 to-brand-800",
-      "bannerOverlay": "from-brand-700 via-brand-700/80",
-      "subtitleColor": "text-brand-100",
-      "productImages": [
-        "/images/produkty/ba60is.webp"
-      ],
-      "description": "Tepelná čerpadla vzduch-voda v této kategorii disponují výkonem od 10 do 35 kW a je možné je dodat jak v kompaktní verzi, tak dělené (split). Tepelná čerpadla lze spojovat do kaskád a výkon strojovny tak navýšit prakticky neomezeně. V základní verzi řídí 2 nezávislé topné okruhy a okruh ohřevu teplé vody.",
-      "features": [
-        "kompaktní i split verze",
-        "možnost kaskádového zapojení - prakticky neomezený výkon",
-        "osvědčila se především kompaktní verze - za rozumné peníze velké výkony"
-      ],
-      "showPowerGrid": false,
-      "products": [
-        {
-          "model": "BoxAir 60IP (R290)",
-          "vykon": "7-30 kW",
-          "cop": "4,9",
-          "pdf": "/pdf/BA60IP.pdf"
-        },
-        {
-          "model": "BoxAir 90IP (R290)",
-          "vykon": "12-50 kW",
-          "cop": "4,7",
-          "pdf": "/pdf/BA90IP.pdf"
-        },
-        {
-          "model": "BoxAir 75Z (R410)",
-          "vykon": "30,8 kW",
-          "cop": "4,0",
-          "pdf": "/pdf/BA75Z.pdf"
         },
         {
           "model": "EasyMaster 60Z (R410)",
