@@ -61,7 +61,7 @@
         "Způsob přípravy teplé vody (zásobník, desuperheater, průtokový ohřev)",
         "Elektroinstalace: jistič, tarif, případně posílení přípojky"
       ],
-      "rady": "BoxAir Inverter 2-35 kW · BoxAir Inverter P s chladivem R290 2-50 kW · Split 2-35 kW",
+      "rady": "Kompaktní BoxAir Inverter P (R290) 2–50 kW · Splitová BoxAir Inverter S / EasyMaster 7–35 kW",
       "cop": "3,3",
       "katalog_href": "/katalog/vzduch-voda",
       "katalog_label": "Katalog vzduch-voda",
@@ -88,7 +88,7 @@
         "Výkon čerpadla podle tepelné ztráty domu",
         "Elektroinstalace a zapojení do otopné soustavy"
       ],
-      "rady": "AquaMaster Inverter 1-54 kW · AquaMaster Inverter P s chladivem R290 2-80 kW",
+      "rady": "AquaMaster Inverter 9–54 kW · AquaMaster Inverter P (R290) 3–93 kW · AquaMaster Combi P (R290) 2–11 kW",
       "cop": "5,0",
       "katalog_href": "/katalog/voda-voda",
       "katalog_label": "Katalog voda-voda",
@@ -114,7 +114,7 @@
         "Výkon čerpadla podle tepelné ztráty domu",
         "Elektroinstalace a zapojení do otopné soustavy"
       ],
-      "rady": "AquaMaster Inverter 1-48 kW · AquaMaster Inverter P s chladivem R290 1-70 kW",
+      "rady": "AquaMaster Inverter 7–48 kW · AquaMaster Inverter P (R290) 1–70 kW · AquaMaster Combi P (R290) 1–8 kW",
       "cop": "4,3",
       "katalog_href": "/katalog/zeme-voda",
       "katalog_label": "Katalog země-voda",
