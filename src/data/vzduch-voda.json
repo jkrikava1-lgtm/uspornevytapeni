@@ -1,6 +1,6 @@
 {
   "meta_title": "Tepelná čerpadla vzduch-voda - cena od 309 000 Kč",
-  "meta_description": "Tepelné čerpadlo vzduch-voda od 309 000 Kč na klíč – montáž za 2–5 dní, dotace NZÚ, servis Master Therm. Topný faktor COP 3,3 – kompakt nebo split.",
+  "meta_description": "Tepelné čerpadlo vzduch-voda od 309 000 Kč na klíč – montáž za 2–5 dní, dotace NZÚ, servis Master Therm. Modely s přírodním chladivem R290.",
   "hero_title": "Tepelná čerpadla vzduch-voda",
   "hero_subtitle": "Topný faktor 3,3. Montáž za 2-5 dní. Ověřené řešení pro české klima.",
   "intro_text1": "Díky klimatickým podmínkám České republiky je provoz tepelného čerpadla vzduch-voda mimořádně ekonomický. Průměrná teplota vzduchu v topném období se pohybuje kolem <strong>+4 °C</strong>, což znamená, že systém pracuje s velmi vysokou účinností i v zimě.",
@@ -13,7 +13,7 @@
     "řešení, kterému věříme - i majitel naší firmy má tento systém doma",
     "moderní ventilátory s velmi tichým provozem - hlučnost vám rádi předvedeme"
   ],
-  "intro_summary": "Tepelné čerpadlo vzduch-voda dodáváme ve dvou variantách. Vybereme pro vás tu nejvhodnější podle typu domu a vašich očekávání.",
+  "intro_summary": "Tepelná čerpadla vzduch-voda BoxAir Inverter P pracují s přírodním chladivem R290 (propan) – ekologická volba s energetickou třídou A+++.",
   "params_label": "Klíčové parametry",
   "params": [
     {
@@ -29,12 +29,12 @@
       "value": "cca 0,7 m²"
     },
     {
-      "label": "Max. délka potrubí (split)",
-      "value": "15 metrů"
+      "label": "Chladivo",
+      "value": "R290 (propan)"
     },
     {
-      "label": "Rozměry vnitřní jednotky (split)",
-      "value": "72 × 53 cm"
+      "label": "Energetická třída",
+      "value": "A+++"
     }
   ],
   "variant1_title": "Vzduch-voda: Venkovní kompakt",
@@ -51,48 +51,12 @@
   "variant1_placement_title": "Kam se jednotka umístí?",
   "variant1_placement_text": "Venkovní kompakt lze instalovat u domu, na zahradě nebo na jiné vhodné místo. Rádi vám ukážeme možnosti umístění i reálné realizace.",
   "variant1_model_label": "Používaný model",
-  "variant1_model_name": "BoxAir Inverter",
-  "variant1_model_desc": "od firmy Master Therm - nejprodávanější model skvělého českého výrobce",
+  "variant1_model_name": "BoxAir Inverter P",
+  "variant1_model_desc": "od firmy Master Therm – R290 (propan), energetická třída A+++, max. teplota topné vody 75 °C",
   "variant1_catalog_link": "Katalog vzduch-voda",
   "variant1_cta_text": "Nechte si navrhnout venkovní kompakt na míru:",
   "variant1_cta_button": "Zpracujte mi nabídku",
-  "variant2_title": "Vzduch-voda: Dělená konstrukce neboli Split",
-  "variant2_subtitle": "Kompresor venku, zásobník uvnitř - volnější umístění obou jednotek",
-  "variant2_outdoor_title": "Venkovní jednotka",
-  "variant2_outdoor_bullets": [
-    "obsahuje výparník a ventilátor",
-    "vertikální provedení na základ na zem (minimální půdorysné nároky) nebo i na plochou střechu",
-    "montáž i na konzoli přímo na stěnu domu",
-    "možnost využití technologie desuperheater - speciální ohřev užitkové vody, který vzniká jako vedlejší produkt provozu TČ"
-  ],
-  "variant2_connection_title": "Propojení jednotek",
-  "variant2_connection_bullets": [
-    "venkovní jednotka je spojena s vnitřní speciálním izolovaným měděným potrubím s chladivem",
-    "maximální délka vedení potrubí je 15 metrů, takže jednotku lze bez problémů umístit i dál od domu"
-  ],
-  "variant2_indoor_title": "Vnitřní jednotka - srdce systému",
-  "variant2_indoor_bullets": [
-    "obsahuje kompresor, elektrokotel, regulaci a další komponenty",
-    "rozměrově odpovídá přibližně lednici: 72 × 53 cm",
-    "jednotka může být namontována blízko stěny"
-  ],
-  "variant2_extra_title": "Co bude ještě uvnitř domu?",
-  "variant2_extra_subtitle": "Podle konkrétního návrhu zapojení:",
-  "variant2_extra_bullets": [
-    "bojler na ohřev užitkové vody",
-    "případně akumulační nádoba (u kombinovaných systémů)",
-    "další prvky dle typu vytápění"
-  ],
-  "variant2_model_label": "Používané modely",
-  "variant2_model_names": [
-    "BoxAir Inverter Split",
-    "BoxAir Inverter Split Combi"
-  ],
-  "variant2_model_desc": "modely od společnosti Master Therm",
-  "variant2_catalog_link": "Katalog vzduch-voda",
-  "variant2_cta_text": "Vše navrhneme individuálně podle vašeho domu. Nechte si navrhnout dělený systém na míru:",
-  "variant2_cta_button": "Zpracujte mi nabídku",
-  "cta_headline": "Nejste si jistí, která varianta je pro vás vhodná?",
+  "cta_headline": "Chcete vědět, který model je pro váš dům ten pravý?",
   "cta_text": "Navrhneme řešení přesně podle typu domu, způsobu vytápění i vašich finančních možností. Nabídku dostanete do 48 hodin a nic vás nezavazuje.",
   "cta_subtext": "Rádi vám zpracujeme individuální cenovou kalkulaci:",
   "cta_button": "Zpracujte mi nabídku"
