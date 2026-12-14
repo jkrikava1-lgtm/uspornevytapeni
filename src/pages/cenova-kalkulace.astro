@@ -173,9 +173,15 @@ import data from '../data/cenova-kalkulace.json';
           <p class="text-xs font-semibold text-brand-600 uppercase tracking-widest mb-2">{data.step6_price_label}</p>
           <p id="price-range" class="text-3xl font-extrabold text-charcoal-900 mb-1">—</p>
           <p id="price-note" class="text-sm text-charcoal-500 mb-3"></p>
-          <div class="flex items-center gap-2 text-sm text-charcoal-600 bg-white/80 rounded-lg px-3 py-2 border border-brand-100">
-            <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-            <span>{data.step6_nzu_text}</span>
+          <div class="space-y-2 mt-1">
+            <div class="flex items-center gap-2 text-sm text-charcoal-600 bg-white/80 rounded-lg px-3 py-2 border border-brand-100">
+              <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span id="nzu-uver-text">Bezúročný úvěr NZÚ až 400 000 Kč (RPSN 0 %)</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-charcoal-600 bg-white/80 rounded-lg px-3 py-2 border border-brand-100">
+              <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span>Nebo přímá dotace 150 000 Kč (NZÚ Light – zranitelné domácnosti)</span>
+            </div>
           </div>
         </div>
 
@@ -260,6 +266,10 @@ import data from '../data/cenova-kalkulace.json';
   // Každý krok hlásíme jen jednou za návštěvu, i když se člověk vrátí tlačítkem zpět.
   const odeslaneKroky = new Set<number>();
 
+  const DOTACE_UVER: Record<string, string> = {
+    'Vzduch-voda': 'Bezúročný úvěr NZÚ až 350 000 Kč (RPSN 0 %)',
+  };
+
   const CENY: Record<string, { cena: string; poznamka: string }> = {
     'Vzduch-voda':                   { cena: 'od 239 900 Kč', poznamka: 'montáž na klíč, DPH, záruka 7 let, online monitoring' },
     'Voda-voda':                     { cena: 'od 295 900 Kč', poznamka: 'cena na klíč, cena studny není zahrnuta' },
@@ -273,8 +283,10 @@ import data from '../data/cenova-kalkulace.json';
     const data = CENY[typ] || CENY['Nevím'];
     const rangeEl = document.getElementById('price-range');
     const noteEl = document.getElementById('price-note');
+    const uverEl = document.getElementById('nzu-uver-text');
     if (rangeEl) rangeEl.textContent = data.cena;
     if (noteEl) noteEl.textContent = data.poznamka;
+    if (uverEl) uverEl.textContent = DOTACE_UVER[typ] || 'Bezúročný úvěr NZÚ až 400 000 Kč (RPSN 0 %)';
   }
 
   function showStep(n: number) {
