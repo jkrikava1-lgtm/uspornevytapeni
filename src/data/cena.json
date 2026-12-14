@@ -1,6 +1,6 @@
 {
   "meta_title": "Kolik stojí tepelné čerpadlo s montáží – ceny 2026",
-  "meta_description": "Vzduch-voda od 239 900 Kč, země-voda od 409 000 Kč, voda-voda od 379 000 Kč – vše na klíč včetně montáže a uvedení do provozu. Online kalkulace + dotace NZÚ zdarma.",
+  "meta_description": "Vzduch-voda od 239 900 Kč, voda-voda od 295 900 Kč, země-voda od 336 000 Kč – vše na klíč včetně montáže a uvedení do provozu. Online kalkulace + dotace NZÚ zdarma.",
   "hero_title": "Cena tepelného čerpadla",
   "hero_subtitle": "Cena závisí na typu objektu, výkonu a zvoleném systému. Orientační rozsahy vám pomohou se zorientovat - přesnou nabídku připravíme zdarma.",
   "intro_headline": "Cena systému, ne jen čerpadla",
@@ -30,7 +30,7 @@
     },
     {
       "plocha": "cca 220 m²",
-      "cena": "cca 409 000 Kč",
+      "cena": "cca 336 000 Kč",
       "model": "BoxAir 45I PLUS",
       "ztrata": "do 19 kW",
       "system": "radiátory",
@@ -73,13 +73,12 @@
     {
       "typ": "Voda-voda",
       "anchor": "cena-voda-voda",
-      "cena": "od 379 000 Kč",
+      "cena": "od 295 900 Kč",
       "obsahuje_title": "Co je v ceně",
       "obsahuje": [
         "DPH",
         "montáž na klíč",
-        "zásobník teplé vody",
-        "záruka 7 let",
+        "záruka 7 let na celé čerpadlo",
         "online monitoring"
       ],
       "text": "Nejvyšší účinnost ze všech typů - čerpá teplo z podzemní vody, která má přes celý rok stálou teplotu. Podmínkou je vydatný zdroj vody. Cenu nejvíc rozhýbe hydrogeologický průzkum a provedení studní.",
@@ -100,13 +99,12 @@
     {
       "typ": "Země-voda",
       "anchor": "cena-zeme-voda",
-      "cena": "od 409 000 Kč",
+      "cena": "od 336 000 Kč",
       "obsahuje_title": "Co je v ceně",
       "obsahuje": [
         "DPH",
         "montáž na klíč",
-        "zásobník teplé vody",
-        "záruka 7 let",
+        "záruka 7 let na celé čerpadlo",
         "online monitoring"
       ],
       "text": "Nejstabilnější provoz i v mrazech, protože teplota v zemi se přes rok téměř nemění. V nejnižší ceně je i zdroj tepla, tedy plošný zemní kolektor - a právě proto je pořizovací cena nejvyšší ze všech typů. Varianta s hloubkovými vrty vyjde dráž, zato zabere jen zlomek pozemku. V létě systém umí úsporně chladit.",
@@ -160,7 +158,7 @@
   "faq": [
     {
       "q": "Kolik stojí tepelné čerpadlo?",
-      "a": "Záleží na typu a výkonu. Vzduch-voda stojí od 239 900 Kč, voda-voda od 379 000 Kč a země-voda od 409 000 Kč. Všechny ceny jsou na klíč – jsou včetně DPH a zahrnují dodávku čerpadla, montáž, elektroinstalaci, uvedení do provozu, záruku 7 let i online monitoring. Přesnou cenu určí tepelná ztráta vašeho domu - podle ní navrhneme konkrétní model a připravíme nabídku."
+      "a": "Záleží na typu a výkonu. Vzduch-voda stojí od 239 900 Kč, voda-voda od 295 900 Kč a země-voda od 336 000 Kč. Všechny ceny jsou na klíč – jsou včetně DPH a zahrnují dodávku čerpadla, montáž, elektroinstalaci, uvedení do provozu, záruku 7 let i online monitoring. Přesnou cenu určí tepelná ztráta vašeho domu - podle ní navrhneme konkrétní model a připravíme nabídku."
     },
     {
       "q": "Kolik stojí tepelné čerpadlo vzduch-voda?",
@@ -168,11 +166,11 @@
     },
     {
       "q": "Kolik stojí tepelné čerpadlo s vrty (země-voda)?",
-      "a": "Tepelné čerpadlo země-voda vychází od 409 000 Kč a v té nejnižší ceně je i zdroj tepla, tedy plošný zemní kolektor. Varianta s hloubkovými vrty je dražší - počítejte zhruba 2 000 Kč za metr vrtu. Provozní náklady jsou ze všech typů nejnižší - průměrný topný faktor (COP) 4,3. Systém navíc v létě umí úsporně chladit."
+      "a": "Tepelné čerpadlo země-voda vychází od 336 000 Kč a v té nejnižší ceně je i zdroj tepla, tedy plošný zemní kolektor. Varianta s hloubkovými vrty je dražší - počítejte zhruba 2 000 Kč za metr vrtu. Provozní náklady jsou ze všech typů nejnižší - průměrný topný faktor (COP) 4,3. Systém navíc v létě umí úsporně chladit."
     },
     {
       "q": "Kolik stojí tepelné čerpadlo s montáží?",
-      "a": "Montáž je vždy součástí naší ceny na klíč. Vzduch-voda od 239 900 Kč, voda-voda od 379 000 Kč, země-voda od 409 000 Kč. Cena je včetně DPH a zahrnuje dodávku, montáž, elektroinstalaci, zapojení na HDO tarif, uvedení do provozu, záruku 7 let i online monitoring. Žádné skryté poplatky."
+      "a": "Montáž je vždy součástí naší ceny na klíč. Vzduch-voda od 239 900 Kč, voda-voda od 295 900 Kč, země-voda od 336 000 Kč. Cena je včetně DPH a zahrnuje dodávku, montáž, elektroinstalaci, zapojení na HDO tarif, uvedení do provozu, záruku 7 let i online monitoring. Žádné skryté poplatky."
     },
     {
       "q": "Lze cenu snížit dotací?",

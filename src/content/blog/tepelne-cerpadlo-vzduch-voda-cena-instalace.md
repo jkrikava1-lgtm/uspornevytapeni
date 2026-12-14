@@ -17,7 +17,7 @@ Cena systému vzduch-voda zahrnuje venkovní jednotku, vnitřní část, zásobn
 |---|---|---|---|
 | cca 120 m² | do 8,5 kW | BoxAir 26IP (R290) | od 239 900 Kč |
 | cca 160 m² | do 13 kW | BoxAir 37IP (R290) | od 389 000 Kč |
-| cca 220 m² | do 19 kW | BoxAir 45IP (R290) | od 409 000 Kč |
+| cca 220 m² | do 19 kW | BoxAir 45IP (R290) | od 336 000 Kč |
 
 Jde o nejčastější situace z našich realizací - všechny tři s radiátory, tedy bez přestavby otopné soustavy. Stejné příklady i s podrobnostmi najdete na stránce [cena tepelného čerpadla](/cena).
 
