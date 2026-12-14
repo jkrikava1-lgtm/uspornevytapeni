@@ -48,7 +48,7 @@ Na velkém pozemku to problém není. Na úzké parcele, v řadové zástavbě n
 
 Dělená (splitová) tepelná čerpadla **už nepůjde objednat vůbec**. Výjimkou je náhrada za řady AirMaster 45 a Easy Master 45, kterou bude možné objednávat až do konce roku 2028.
 
-U kompaktních venkovních jednotek řady BoxAir si zatím můžete vybrat mezi ověřenou starší konstrukcí a modernějším provedením. Starší konstrukce má přitom shodné rozměry jako jednotky, které už jsou v provozu - což se hodí při výměně, kde se nemusí předělávat základ ani prostupy.
+U kompaktních venkovních jednotek řady BoxAir je nyní dostupná výhradně propanová řada BoxAir Inverter P (R290). Má shodné rozměry jako starší jednotky, které jsou v provozu – při výměně tedy nemusíte předělávat základ ani prostupy.
 
 ## Jak se rozhodnout
 
