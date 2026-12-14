@@ -31,7 +31,7 @@
           "icon_img": "/images/ikony/doinstalace-chlazeni.webp"
         },
         {
-          "href": "/navrh-reseni/fotovoltaika",
+          "href": "/chytre-funkce/fotovoltaika/",
           "title": "Spolupráce s fotovoltaikou",
           "icon": "M12 3v1m0 16v1m-8-9H3m18 0h-1m-2.636-5.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z",
           "icon_img": "/images/ikony/fotovoltaika.webp"
@@ -64,7 +64,7 @@
           "icon_img": "/images/ikony/chlazeni.webp"
         },
         {
-          "href": "/navrh-reseni/fotovoltaika",
+          "href": "/chytre-funkce/fotovoltaika/",
           "title": "Spolupráce s fotovoltaikou",
           "icon": "M12 3v1m0 16v1m-8-9H3m18 0h-1m-2.636-5.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m11.314 11.314l.707.707M12 8a4 4 0 100 8 4 4 0 000-8z",
           "icon_img": "/images/ikony/fotovoltaika.webp"
