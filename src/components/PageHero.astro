@@ -9,10 +9,10 @@ interface Props {
 const { title, subtitle, breadcrumb } = Astro.props;
 ---
 
-<section class="bg-navy-700 text-white flex items-end" style="height:300px">
-  <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 w-full">
+<section class="bg-navy-700 text-white flex items-center justify-center" style="height:300px;padding-top:64px">
+  <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
     {breadcrumb && (
-      <nav class="flex items-center gap-2 text-xs text-navy-100 mb-3">
+      <nav class="flex items-center justify-center gap-2 text-xs text-navy-100 mb-3">
         <a href="/" class="hover:text-white transition-colors">{site.breadcrumb_home}</a>
         {breadcrumb.map(item => (
           <>
@@ -24,9 +24,7 @@ const { title, subtitle, breadcrumb } = Astro.props;
         ))}
       </nav>
     )}
-    <div class="max-w-3xl">
-      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-2">{title}</h1>
-      {subtitle && <p class="text-base text-navy-100 leading-relaxed">{subtitle}</p>}
-    </div>
+    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-2">{title}</h1>
+    {subtitle && <p class="text-base text-navy-100 leading-relaxed max-w-2xl mx-auto">{subtitle}</p>}
   </div>
 </section>
