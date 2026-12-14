@@ -9,8 +9,8 @@ interface Props {
 const { title, subtitle, breadcrumb } = Astro.props;
 ---
 
-<section class="bg-navy-700 text-white pt-16 lg:pt-20">
-  <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-7 lg:py-9">
+<section class="bg-navy-700 text-white pt-16 lg:pt-20 flex flex-col justify-center" style="min-height:220px">
+  <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-7 lg:py-9 w-full">
     {breadcrumb && (
       <nav class="flex items-center gap-2 text-xs text-navy-100 mb-3">
         <a href="/" class="hover:text-white transition-colors">{site.breadcrumb_home}</a>
