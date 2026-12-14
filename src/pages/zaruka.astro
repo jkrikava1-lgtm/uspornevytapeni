@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PageHero from '../components/PageHero.astro';
 import data from '../data/zaruka.json';
 import site from '../data/site.json';
 
@@ -22,13 +21,38 @@ const iconPaths: Record<string, string> = {
     }))
   })} />
 
-  <PageHero
-    title={data.hero_title}
-    titleAccent={data.hero_title_accent}
-    subtitle={data.hero_subtitle}
-    breadcrumb={[{ label: '7 let záruky', href: '/zaruka' }]}
-    badge={data.hero_badge}
-  />
+  <!-- Hero -->
+  <section class="bg-navy-700 text-white pt-16 lg:pt-20">
+    <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+      <nav class="flex items-center gap-2 text-xs text-navy-100 mb-8">
+        <a href="/" class="hover:text-white transition-colors">{site.breadcrumb_home}</a>
+        <svg class="w-3 h-3 text-navy-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+        <span>7 let záruky</span>
+      </nav>
+      <div class="flex flex-col items-center text-center gap-4">
+        <div class="inline-flex items-center gap-2 bg-navy-600 text-navy-100 text-sm font-semibold px-4 py-2 rounded-full">
+          <span class="w-1.5 h-1.5 bg-brand-500 rounded-full"></span>
+          {data.hero_badge}
+        </div>
+        <div class="leading-none">
+          <div class="text-[10rem] sm:text-[14rem] lg:text-[18rem] font-black text-brand-500 leading-none select-none" style="line-height:0.85">7</div>
+          <div class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-wide mt-2">LET ZÁRUKY</div>
+          <div class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-widest mt-1">ZDARMA</div>
+        </div>
+        <p class="text-navy-200 text-lg max-w-xl mt-4 leading-relaxed">{data.hero_subtitle}</p>
+        <div class="flex flex-col sm:flex-row gap-4 mt-6">
+          <a href="/poptavka" class="inline-flex items-center justify-center px-8 py-4 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-md transition-colors">
+            {data.hero_cta_primary}
+          </a>
+          <a href="/cena" class="inline-flex items-center justify-center px-8 py-4 bg-navy-600 hover:bg-navy-500 text-white font-semibold rounded-md transition-colors">
+            {data.hero_cta_secondary}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Co zahrnuje -->
   <section class="py-14 lg:py-20 bg-white">
