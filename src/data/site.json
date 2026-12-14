@@ -34,6 +34,10 @@
   "footer_col3_title": "Firma",
   "footer_col2_items": [
     {
+      "label": "7 let záruky zdarma",
+      "href": "/zaruka"
+    },
+    {
       "label": "Cena tepelného čerpadla",
       "href": "/cena"
     },
