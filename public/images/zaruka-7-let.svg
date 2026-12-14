@@ -1,16 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 138">
-  <!-- Large 7 -->
-  <text x="60" y="93" text-anchor="middle"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150">
+  <text x="60" y="88" text-anchor="middle"
         font-family="'Arial Black', Arial, sans-serif"
-        font-size="52" font-weight="900" fill="#C41E2A">7</text>
+        font-size="52" font-weight="900" fill="#E0001A">7</text>
 
-  <!-- LET ZÁRUKY -->
-  <text x="60" y="109" text-anchor="middle"
+  <text x="60" y="104" text-anchor="middle"
         font-family="Arial, sans-serif"
-        font-size="11" font-weight="700" fill="#C41E2A" letter-spacing="2">LET ZÁRUKY</text>
+        font-size="11" font-weight="700" fill="#E0001A" letter-spacing="2">LET ZÁRUKY</text>
 
-  <!-- na celé čerpadlo -->
-  <text x="60" y="122" text-anchor="middle"
-        font-family="Arial, sans-serif"
-        font-size="8" fill="#C41E2A" letter-spacing="0.4">na celé čerpadlo</text>
+  <text x="60" y="120" text-anchor="middle"
+        font-family="'Arial Black', Arial, sans-serif"
+        font-size="13" font-weight="900" fill="#E0001A" letter-spacing="2">ZDARMA</text>
 </svg>
