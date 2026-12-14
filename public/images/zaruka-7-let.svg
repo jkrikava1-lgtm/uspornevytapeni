@@ -8,6 +8,6 @@
         font-size="11" font-weight="700" fill="#E0001A" letter-spacing="2">LET ZÁRUKY</text>
 
   <text x="60" y="120" text-anchor="middle"
-        font-family="'Arial Black', Arial, sans-serif"
-        font-size="13" font-weight="900" fill="#E0001A" letter-spacing="2">ZDARMA</text>
+        font-family="Arial, sans-serif"
+        font-size="13" font-weight="700" fill="#E0001A" letter-spacing="2">ZDARMA</text>
 </svg>
