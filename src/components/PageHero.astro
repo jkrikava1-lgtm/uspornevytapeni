@@ -9,7 +9,7 @@ interface Props {
 const { title, subtitle, breadcrumb } = Astro.props;
 ---
 
-<section class="bg-navy-700 text-white flex items-center justify-center" style="height:300px;padding-top:64px">
+<section class="relative bg-navy-700 text-white flex items-center" style="height:300px;padding-top:64px">
   <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
     {breadcrumb && (
       <nav class="flex items-center gap-2 text-xs text-navy-100 mb-3">
@@ -27,4 +27,12 @@ const { title, subtitle, breadcrumb } = Astro.props;
     <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-2">{title}</h1>
     {subtitle && <p class="text-base text-navy-100 leading-relaxed max-w-2xl">{subtitle}</p>}
   </div>
+
+  <!-- Badge: absolutně uprostřed (pod navbarem, tj. v oblasti padding-top:64px → zbytek) -->
+  <a href="/zaruka"
+     title="7 let záruky na celé čerpadlo"
+     class="absolute right-6 hidden lg:block opacity-70 hover:opacity-100 transition-opacity duration-300 drop-shadow-xl hover:drop-shadow-2xl"
+     style="top:50%;transform:translateY(-50%) translateY(32px)">
+    <img src="/images/zaruka-7-let.svg" style="width:171px;height:auto" alt="7 let záruky na celé čerpadlo" />
+  </a>
 </section>
