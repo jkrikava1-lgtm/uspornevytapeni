@@ -38,20 +38,8 @@
   "quickNavLabel": "Produktové řady",
   "quickNav": [
     {
-      "label": "BoxAir Inverter",
-      "anchor": "#boxair-inverter"
-    },
-    {
       "label": "BoxAir Inverter P",
       "anchor": "#boxair-inverter-p"
-    },
-    {
-      "label": "BoxAir Inverter Split",
-      "anchor": "#boxair-split"
-    },
-    {
-      "label": "BoxAir Inverter Split Combi",
-      "anchor": "#boxair-split-combi"
     },
     {
       "label": "Velké objekty",
@@ -67,77 +55,8 @@
   "copFootnote": "* COP (Coefficient of Performance) = poměr vyrobeného tepla k spotřebované elektřině. Např. COP 4,7 znamená, že z 1 kWh elektřiny získáte 4,7 kWh tepla. Uvedené hodnoty platí pro podmínky A7W35 (venkovní teplota 7 °C, výstupní voda 35 °C), při 60 Hz.",
   "sections": [
     {
-      "id": "boxair-inverter",
-      "number": 1,
-      "numberStyle": "brand",
-      "title": "BoxAir Inverter",
-      "subtitle": "Venkovní kompakt · 2-35 kW",
-      "bannerImage": "/images/produkty/boxair-inverter-banner.webp",
-      "bannerGradient": "from-navy-700 to-navy-900",
-      "bannerOverlay": "from-navy-800 via-navy-800/80",
-      "subtitleColor": "text-navy-200",
-      "productImages": [
-        "/images/produkty/bai.webp"
-      ],
-      "description": "BoxAir je tepelné čerpadlo vzduch-voda, venkovní kompakt, vyráběné ve výkonu od 2 do 35 kW. Nerezová konstrukce, ventilátor s plynulou regulací otáček, vestavěný elektrokotel, schopnost chlazení a řízení více topných okruhů.",
-      "features": [
-        "nenáročná instalace a excelentní výkon bez poruch při zachování rozumné ceny",
-        "inverterová technologie - plynulá regulace výkonu podle potřeby domu",
-        "u většiny domů odpadá potřeba akumulační nádoby",
-        "ocenění Grand Prix For Arch 2007"
-      ],
-      "showPowerGrid": true,
-      "powerGridLabel": "Dostupné výkony",
-      "powerValues": [
-        "2-7 kW",
-        "3-9 kW",
-        "5-12 kW",
-        "5-17 kW",
-        "7-22 kW",
-        "10-35 kW"
-      ],
-      "products": [
-        {
-          "model": "BoxAir 22I",
-          "vykon": "2-7 kW",
-          "cop": "4,7",
-          "pdf": "/pdf/BA22I.pdf"
-        },
-        {
-          "model": "BoxAir 26I",
-          "vykon": "3-9 kW",
-          "cop": "4,8",
-          "pdf": "/pdf/BA26I.pdf"
-        },
-        {
-          "model": "BoxAir 30I",
-          "vykon": "5-12 kW",
-          "cop": "5,2",
-          "pdf": "/pdf/BA30I.pdf"
-        },
-        {
-          "model": "BoxAir 37I",
-          "vykon": "5-17 kW",
-          "cop": "4,7",
-          "pdf": "/pdf/BA37I.pdf"
-        },
-        {
-          "model": "BoxAir 45I",
-          "vykon": "7-22 kW",
-          "cop": "4,7",
-          "pdf": "/pdf/BA45I.pdf"
-        },
-        {
-          "model": "BoxAir 60I",
-          "vykon": "10-35 kW",
-          "cop": "4,8",
-          "pdf": "/pdf/BA60I.pdf"
-        }
-      ]
-    },
-    {
       "id": "boxair-inverter-p",
-      "number": 2,
+      "number": 1,
       "numberStyle": "white",
       "title": "BoxAir Inverter P",
       "subtitle": "Propanové (R290) · 2-50 kW",
@@ -204,102 +123,8 @@
       ]
     },
     {
-      "id": "boxair-split",
-      "number": 3,
-      "numberStyle": "white",
-      "title": "BoxAir Inverter Split",
-      "subtitle": "Dělená konstrukce · 2-35 kW",
-      "bannerImage": "/images/produkty/boxair-split-banner.webp",
-      "bannerGradient": "from-brand-600 to-brand-800",
-      "bannerOverlay": "from-brand-700 via-brand-700/80",
-      "subtitleColor": "text-brand-100",
-      "productImages": [
-        "/images/produkty/bai-split.webp"
-      ],
-      "description": "BoxAir Inverter Split je tepelné čerpadlo vzduch-voda, dělené konstrukce, ve výkonu od 2 do 35 kW. Nerezová konstrukce, kompresor a ventilátor s plynulou regulací otáček, vestavěný elektrokotel a oběhové čerpadlo, schopnost chlazení a řízení více topných okruhů.",
-      "features": [
-        "velmi variabilní systém s možností instalace rozsáhlé výbavy - potenciál TČ využit na 100 %",
-        "v základní verzi řídí 2 nezávislé topné okruhy a okruh ohřevu teplé vody",
-        "používá se tam, kde je výhodné rozdělit instalaci na dvě části (venkovní jednotka na střeše, na konzoli na stěně apod.)"
-      ],
-      "showPowerGrid": false,
-      "products": [
-        {
-          "model": "BoxAir 22IS",
-          "vykon": "2-7 kW",
-          "cop": "4,7",
-          "pdf": "/pdf/BA22IS.pdf"
-        },
-        {
-          "model": "BoxAir 26IS",
-          "vykon": "3-9 kW",
-          "cop": "4,6",
-          "pdf": "/pdf/BA26IS.pdf"
-        },
-        {
-          "model": "BoxAir 37IS",
-          "vykon": "5-17 kW",
-          "cop": "4,7",
-          "pdf": "/pdf/BA37IS.pdf"
-        },
-        {
-          "model": "BoxAir 45IS",
-          "vykon": "7-22 kW",
-          "cop": "4,7",
-          "pdf": "/pdf/BA45IS.pdf"
-        },
-        {
-          "model": "BoxAir 60IS",
-          "vykon": "10-35 kW",
-          "cop": "4,8",
-          "pdf": "/pdf/BA60IS.pdf"
-        }
-      ]
-    },
-    {
-      "id": "boxair-split-combi",
-      "number": 4,
-      "numberStyle": "brand",
-      "title": "BoxAir Inverter Split Combi",
-      "subtitle": "S integrovaným bojlerem · 2-17 kW",
-      "bannerImage": "/images/produkty/boxair-split-combi-banner.webp",
-      "bannerGradient": "from-navy-700 to-navy-900",
-      "bannerOverlay": "from-navy-800 via-navy-800/80",
-      "subtitleColor": "text-navy-200",
-      "productImages": [
-        "/images/produkty/bai-split-combi.webp"
-      ],
-      "description": "BoxAir Inverter Split Combi je tepelné čerpadlo vzduch-voda, dělené konstrukce, ve výkonu od 2 do 17 kW. Nerezová konstrukce, ventilátor s plynulou regulací otáček, vestavěný elektrokotel, schopnost chlazení a řízení více topných okruhů. Součástí je integrovaný nerezový zásobník teplé vody o objemu 180 litrů.",
-      "features": [
-        "výhodné řešení dělené konstrukce pro malé strojovny",
-        "integrovaný nerezový bojler 180 l - úspora místa",
-        "vysoká spolehlivost a bezporuchový provoz"
-      ],
-      "showPowerGrid": false,
-      "products": [
-        {
-          "model": "BoxAir 22ISC",
-          "vykon": "2-7 kW",
-          "cop": "4,7",
-          "pdf": "/pdf/BA22ISC.pdf"
-        },
-        {
-          "model": "BoxAir 26ISC",
-          "vykon": "3-9 kW",
-          "cop": "4,6",
-          "pdf": "/pdf/BA26ISC.pdf"
-        },
-        {
-          "model": "BoxAir 37ISC",
-          "vykon": "5-17 kW",
-          "cop": "4,5",
-          "pdf": "/pdf/BA37ISC.pdf"
-        }
-      ]
-    },
-    {
       "id": "velke-objekty",
-      "number": 5,
+      "number": 2,
       "numberStyle": "white",
       "title": "Tepelná čerpadla pro velké objekty",
       "subtitle": "Výkon 10-50 kW · Možnost kaskád",
@@ -318,18 +143,6 @@
       ],
       "showPowerGrid": false,
       "products": [
-        {
-          "model": "BoxAir 60I (Inverter)",
-          "vykon": "10-35 kW",
-          "cop": "4,8",
-          "pdf": "/pdf/BA60I.pdf"
-        },
-        {
-          "model": "BoxAir 60IS (Inverter Split)",
-          "vykon": "10-35 kW",
-          "cop": "4,8",
-          "pdf": "/pdf/BA60IS.pdf"
-        },
         {
           "model": "BoxAir 60IP (R290)",
           "vykon": "7-30 kW",

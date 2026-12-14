@@ -47,10 +47,6 @@
       "anchor": "#aquamaster-inverter-p"
     },
     {
-      "label": "AquaMaster Inverter Combi",
-      "anchor": "#aquamaster-combi"
-    },
-    {
       "label": "AquaMaster Inverter Combi P",
       "anchor": "#aquamaster-combi-p"
     }
@@ -68,7 +64,7 @@
       "number": 1,
       "numberStyle": "brand",
       "title": "AquaMaster Inverter",
-      "subtitle": "Inverterová technologie · 1-54 kW",
+      "subtitle": "Inverterová technologie · 9-54 kW",
       "bannerGradient": "from-navy-700 to-navy-900",
       "bannerOverlay": "from-navy-800 via-navy-800/80",
       "subtitleColor": "text-navy-200",
@@ -80,36 +76,6 @@
       ],
       "footnote": "* Podmínky W10W35, COP při 60 Hz",
       "products": [
-        {
-          "model": "AquaMaster 17I",
-          "vykon": "2-5 kW",
-          "cop": "4,3",
-          "pdf": "/pdf/AQ17I.pdf"
-        },
-        {
-          "model": "AquaMaster 22I",
-          "vykon": "3-9 kW",
-          "cop": "4,5",
-          "pdf": "/pdf/AQ22I.pdf"
-        },
-        {
-          "model": "AquaMaster 26I",
-          "vykon": "4-13 kW",
-          "cop": "4,5",
-          "pdf": "/pdf/AQ26I.pdf"
-        },
-        {
-          "model": "AquaMaster 30I",
-          "vykon": "5-14 kW",
-          "cop": "4,6",
-          "pdf": "/pdf/AQ30I.pdf"
-        },
-        {
-          "model": "AquaMaster 37I",
-          "vykon": "6-20 kW",
-          "cop": "4,7",
-          "pdf": "/pdf/AQ37I.pdf"
-        },
         {
           "model": "AquaMaster 45I",
           "vykon": "9-28 kW",
@@ -194,61 +160,8 @@
       "bannerImage": "/images/produkty/aquamaster-inverter-p-banner.webp"
     },
     {
-      "id": "aquamaster-combi",
-      "number": 3,
-      "numberStyle": "white",
-      "title": "AquaMaster Inverter Combi",
-      "subtitle": "All-in-one s integrovaným bojlerem · 3-20 kW",
-      "bannerGradient": "from-cyan-700 to-cyan-900",
-      "bannerOverlay": "from-cyan-800 via-cyan-800/80",
-      "subtitleColor": "text-cyan-100",
-      "description": "Konstrukce „all in one“ s integrovaným nerezovým zásobníkem TUV, solárním výměníkem a inverterovým kompresorem. Moderní BLDC kompresor s variabilními oběhovými čerpadly a unikátním řídicím systémem. Volitelný modul pasivního chlazení umožňuje přímé využití chladicího efektu země bez spotřeby energie.",
-      "features": [
-        "all-in-one - integrovaný nerezový bojler a solární výměník",
-        "minimální nároky na instalaci a zapojení",
-        "volitelné pasivní chlazení bez spotřeby energie"
-      ],
-      "footnote": "* Podmínky W10W35",
-      "products": [
-        {
-          "model": "AquaMaster 17IC",
-          "vykon": "2-5 kW",
-          "cop": "4,6",
-          "pdf": "/pdf/AQ17IC.pdf"
-        },
-        {
-          "model": "AquaMaster 22IC",
-          "vykon": "3-9 kW",
-          "cop": "4,5",
-          "pdf": "/pdf/AQ22IC.pdf"
-        },
-        {
-          "model": "AquaMaster 26IC",
-          "vykon": "4-13 kW",
-          "cop": "4,5",
-          "pdf": "/pdf/AQ26IC.pdf"
-        },
-        {
-          "model": "AquaMaster 30IC",
-          "vykon": "5-14 kW",
-          "cop": "4,6",
-          "pdf": "/pdf/AQ30IC.pdf"
-        },
-        {
-          "model": "AquaMaster 37IC",
-          "vykon": "6-20 kW",
-          "cop": "4,7",
-          "pdf": "/pdf/AQ37IC.pdf"
-        }
-      ],
-      "productImages": [
-        "/images/produkty/aqic.webp"
-      ],
-      "bannerImage": "/images/produkty/aquamaster-combi-banner.webp"
-    },
-    {
       "id": "aquamaster-combi-p",
-      "number": 4,
+      "number": 3,
       "numberStyle": "brand",
       "title": "AquaMaster Inverter Combi P",
       "subtitle": "Propanové all-in-one (R290) · 2-10 kW",
