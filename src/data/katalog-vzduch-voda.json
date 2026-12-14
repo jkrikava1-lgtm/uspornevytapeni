@@ -156,19 +156,19 @@
           "pdf": "/pdf/BA90IP.pdf"
         },
         {
-          "model": "BoxAir 75Z",
+          "model": "BoxAir 75Z (R410)",
           "vykon": "30,8 kW",
           "cop": "4,0",
           "pdf": "/pdf/BA75Z.pdf"
         },
         {
-          "model": "EasyMaster 60Z",
+          "model": "EasyMaster 60Z (R410)",
           "vykon": "24,6 kW",
           "cop": "4,1",
           "pdf": "/pdf/EM60Z.pdf"
         },
         {
-          "model": "EasyMaster 75Z",
+          "model": "EasyMaster 75Z (R410)",
           "vykon": "30,8 kW",
           "cop": "4,0",
           "pdf": "/pdf/EM75Z.pdf"
