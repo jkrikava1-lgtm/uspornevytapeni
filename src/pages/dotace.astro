@@ -64,10 +64,10 @@ import site from '../data/site.json';
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
         {[
-          { s: data.skupina_bezne, tmavy: false },
-          { s: data.skupina_zranitelne, tmavy: true },
-        ].map(({ s, tmavy }) => (
-          <div class:list={["rounded-2xl p-6 lg:p-7 border",
+          { s: data.skupina_bezne, tmavy: false, anchor: 'bezurocny-uver' },
+          { s: data.skupina_zranitelne, tmavy: true, anchor: 'nzu-light' },
+        ].map(({ s, tmavy, anchor }) => (
+          <div id={anchor} class:list={["scroll-mt-28 rounded-2xl p-6 lg:p-7 border",
                             tmavy ? "bg-navy-700 border-navy-700 text-white" : "bg-white border-gray-200"]}>
             <div class="flex items-center gap-3">
               <div class:list={["w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0",
