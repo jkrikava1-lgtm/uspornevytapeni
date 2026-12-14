@@ -71,6 +71,13 @@
       "desc": "Podlahovka + radiátory v jednom systému - běžné a funkční řešení.",
       "emoji": "🔀",
       "icon_img": "/images/ikony/kombinace-okruhu.webp"
+    },
+    {
+      "href": "/navrh-reseni/fotovoltaika",
+      "title": "Spolupráce s fotovoltaikou",
+      "desc": "Tepelné čerpadlo + FV panely – maximální úspory při vlastní výrobě elektřiny.",
+      "emoji": "☀️",
+      "icon_img": "/images/ikony/fotovoltaika.webp"
     }
   ]
 }
