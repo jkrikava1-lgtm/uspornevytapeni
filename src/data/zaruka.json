@@ -1,0 +1,116 @@
+{
+  "meta_title": "7 let záruky zdarma na tepelné čerpadlo",
+  "meta_description": "Záruka 7 let na celé tepelné čerpadlo MasterTherm – materiál, práce i doprava. Bez příplatků, bez výjimek. Konkurence dává 2–3 roky jen na kompresor.",
+
+  "hero_badge": "Záruka nad rámec standardu",
+  "hero_title": "7 let záruky",
+  "hero_title_accent": "zdarma",
+  "hero_subtitle": "Na celé tepelné čerpadlo – materiál, práce i doprava. Konkurence dává 2–3 roky jen na kompresor. My ručíme za celý výrobek.",
+  "hero_cta_primary": "Nezávazná poptávka",
+  "hero_cta_secondary": "Cena tepelného čerpadla",
+
+  "co_zahrnuje_title": "Co záruka zahrnuje",
+  "co_zahrnuje_subtitle": "Plná záruka znamená, že po dobu 7 let hradíme veškeré náklady na odstranění závady.",
+  "co_zahrnuje_items": [
+    {
+      "icon": "tools",
+      "title": "Práce servisního technika",
+      "desc": "Veškerá práce spojená s diagnostikou a opravou tepelného čerpadla je v záruční době zdarma."
+    },
+    {
+      "icon": "package",
+      "title": "Náhradní díly",
+      "desc": "Hradíme všechny materiálové náklady – kompresor, výměník, řídicí jednotku i jakýkoliv jiný díl."
+    },
+    {
+      "icon": "truck",
+      "title": "Doprava technika",
+      "desc": "Dopravní náklady jdou za výrobcem. Technik přijede k vám bez poplatku za cestu."
+    }
+  ],
+
+  "jak_ziskat_title": "Jak získat 7 let záruky",
+  "jak_ziskat_subtitle": "Podmínky jsou jednoduché a splní je prakticky každá instalace.",
+  "jak_ziskat_steps": [
+    {
+      "num": "1",
+      "title": "Instalace autorizovanou firmou",
+      "desc": "Tepelné čerpadlo musí nainstalovat a uvést do provozu autorizovaná firma s platným oprávněním od výrobce – tedy my."
+    },
+    {
+      "num": "2",
+      "title": "Online monitoring",
+      "desc": "Čerpadlo musí být připojeno k internetu přes aplikaci výrobce (MasterTherm Online), která umožňuje vzdálenou diagnostiku. Aplikace je zdarma."
+    },
+    {
+      "num": "3",
+      "title": "Tři záruční prohlídky",
+      "desc": "Záruční prohlídka po 1., 3. a 5. topné sezóně. Prohlídky provádíme my. Jejich cena je uvedena na mastertherm.cz."
+    }
+  ],
+  "jak_ziskat_note": "Podmínky prodloužené záruky vycházejí ze Všeobecných záručních podmínek MasterTherm (SD08-04/1-2019). Záruka se nevztahuje na škody vzniklé neodbornou manipulací, živelnou událostí nebo úpravami provedenými neoprávněnou osobou.",
+
+  "porovnani_title": "My vs. konkurence",
+  "porovnani_subtitle": "Konkurenční výrobci prezentují záruky podobně, ale v podmínkách se skrývají velké rozdíly.",
+  "porovnani_col_nase": "MasterTherm",
+  "porovnani_col_konkurence": "Běžná konkurence",
+  "porovnani_rows": [
+    {
+      "label": "Délka záruky",
+      "nase": "7 let",
+      "konkurence": "2–3 roky"
+    },
+    {
+      "label": "Co zahrnuje",
+      "nase": "Celé čerpadlo",
+      "konkurence": "Zpravidla jen kompresor"
+    },
+    {
+      "label": "Práce technika",
+      "nase": "Zdarma",
+      "konkurence": "Zpravidla placená"
+    },
+    {
+      "label": "Doprava technika",
+      "nase": "Zdarma",
+      "konkurence": "Zpravidla placená"
+    },
+    {
+      "label": "Online monitoring",
+      "nase": "Zdarma v ceně",
+      "konkurence": "Placený příplatek"
+    },
+    {
+      "label": "HP Keymark certifikace",
+      "nase": "Ano",
+      "konkurence": "Zpravidla ne"
+    }
+  ],
+
+  "online_title": "Online monitoring v ceně",
+  "online_text": "MasterTherm Online umožňuje vzdálené ovládání čerpadla z počítače nebo mobilní aplikace a nepřetržitou diagnostiku. Technik vidí stav vašeho zařízení online – závadu může diagnostikovat na dálku dřív, než ji vůbec zaznamenáte.",
+
+  "faq_title": "Časté dotazy k záruce",
+  "faq": [
+    {
+      "q": "Vztahuje se 7letá záruka i na kompresor?",
+      "a": "Ano. Záruka pokrývá celé tepelné čerpadlo bez výjimky – kompresor, výměníky, řídicí elektroniku i všechny ostatní díly."
+    },
+    {
+      "q": "Co se stane, když přeruším internetové připojení?",
+      "a": "Výrobce vás vyzve k obnovení připojení. Pokud ho neobnovíte do 30 dnů od prokazatelné výzvy, prodloužená záruční lhůta zaniká."
+    },
+    {
+      "q": "Jsou záruční prohlídky povinné?",
+      "a": "Ano, pro zachování 7leté záruky jsou povinné tři záruční prohlídky – po 1., 3. a 5. topné sezóně. Jejich pořizovací cenu hradí provozovatel, opravy zjištěných závad jsou zdarma."
+    },
+    {
+      "q": "Platí záruka i pro bytové domy a komerční objekty?",
+      "a": "Pro instalace s nominálním topným výkonem nad 50 kW nebo kde provozovatelem není fyzická osoba platí standardní záruční podmínky. Prodloužená záruka je možná na základě samostatné smlouvy s výrobcem."
+    },
+    {
+      "q": "Jaká záruka platí po skončení záruční doby?",
+      "a": "Na servisní opravy po skončení záruky poskytujeme záruku 6 měsíců na práci a spotřební materiál, 2 roky na vyměněné náhradní díly."
+    }
+  ]
+}
