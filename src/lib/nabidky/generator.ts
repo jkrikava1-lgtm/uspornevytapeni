@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 
 // ── CENY ────────────────────────────────────────────────────────
 const ONLINE      = 10990;
@@ -126,9 +124,16 @@ function today(): string {
 }
 
 // ── ASSETS ──────────────────────────────────────────────────────
-function loadAsset(name: string): string {
-  const p = resolve(process.cwd(), 'src/assets/nabidky', name);
-  return readFileSync(p).toString('base64');
+let _siteOrigin = 'https://uspornevytapeni.cz';
+
+export function setSiteOrigin(origin: string) { _siteOrigin = origin; }
+
+async function loadAsset(name: string): Promise<string> {
+  const url = `${_siteOrigin}/images/nabidky/${name}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Asset fetch failed: ${url} → ${res.status}`);
+  const buf = await res.arrayBuffer();
+  return Buffer.from(buf).toString('base64');
 }
 
 // ── SCHEMA / SOURCE MAPPING ──────────────────────────────────────
@@ -287,7 +292,7 @@ function ostatniRows(schema: number, trojCena: number, servoCena: number): strin
 }
 
 // ── AQ GENERATOR ────────────────────────────────────────────────
-function generateAq(input: KalkulaceInput): string {
+async function generateAq(input: KalkulaceInput): Promise<string> {
   const schema = getSchema(input);
   const source = getSource(input) as 'kolektor' | 'vrt' | 'voda';
   const kw = parseZtrata(input);
@@ -296,10 +301,12 @@ function generateAq(input: KalkulaceInput): string {
   const isVoda = source === 'voda';
   const isSmall = mkey === '9IP' || mkey === '17IP' || mkey === '22IP';
 
-  const logo    = loadAsset('logo.png');
-  const product = loadAsset(isSmall ? 'aqm_small.png' : 'aqm_large.png');
-  const podpis  = loadAsset('podpis.png');
-  const razitko = loadAsset('razitko.png');
+  const [logo, product, podpis, razitko] = await Promise.all([
+    loadAsset('logo.png'),
+    loadAsset(isSmall ? 'aqm_small.png' : 'aqm_large.png'),
+    loadAsset('podpis.png'),
+    loadAsset('razitko.png'),
+  ]);
 
   const cenaSleva = Math.round(m.cena * 0.75);
   const [montazStroj, montazElektro] = MONTAZ[`aq-${schema}`];
@@ -391,17 +398,19 @@ ${footerHtml(today(), podpis, razitko, poznamka)}`;
 }
 
 // ── BA GENERATOR ────────────────────────────────────────────────
-function generateBa(input: KalkulaceInput): string {
+async function generateBa(input: KalkulaceInput): Promise<string> {
   const schema = getSchema(input);
   const kw = parseZtrata(input);
   const mkey = selectBaModel(kw);
   const m = BOXAIR[mkey];
 
-  const logo    = loadAsset('logo.png');
-  const podpis  = loadAsset('podpis.png');
-  const razitko = loadAsset('razitko.png');
   const productFile = mkey === '22IP' || mkey === '26IP' ? 'ba_small.png' : mkey === '60IP' ? 'ba_60.png' : 'ba_large.png';
-  const product = loadAsset(productFile);
+  const [logo, podpis, razitko, product] = await Promise.all([
+    loadAsset('logo.png'),
+    loadAsset('podpis.png'),
+    loadAsset('razitko.png'),
+    loadAsset(productFile),
+  ]);
 
   const cenaSleva = Math.round(m.cena * 0.75);
   let [montazStroj, montazElektro] = MONTAZ[`ba-${schema}`];
@@ -468,14 +477,14 @@ ${footerHtml(today(), podpis, razitko, poznamka)}`;
 }
 
 // ── EXPORT ──────────────────────────────────────────────────────
-export function generateNabidka(input: KalkulaceInput): { html: string; modelName: string } {
+export async function generateNabidka(input: KalkulaceInput): Promise<{ html: string; modelName: string }> {
   const source = getSource(input);
   const kw = parseZtrata(input);
   if (source === 'ba') {
     const mkey = selectBaModel(kw);
-    return { html: generateBa(input), modelName: BOXAIR[mkey].name.replace('BoxAir-', 'BoxAir ') };
+    return { html: await generateBa(input), modelName: BOXAIR[mkey].name.replace('BoxAir-', 'BoxAir ') };
   } else {
     const mkey = selectAqModel(kw);
-    return { html: generateAq(input), modelName: AQUAMASTER[mkey].name.replace('AquaMaster-', 'AquaMaster ') };
+    return { html: await generateAq(input), modelName: AQUAMASTER[mkey].name.replace('AquaMaster-', 'AquaMaster ') };
   }
 }
