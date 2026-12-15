@@ -120,6 +120,12 @@
       ],
       "products": [
         {
+          "model": "AquaMaster 9IP",
+          "vykon": "0,5-3 kW",
+          "cop": "4,0",
+          "pdf": "/pdf/AQ9IP.pdf"
+        },
+        {
           "model": "AquaMaster 17IP",
           "vykon": "1-5 kW",
           "cop": "4,3",
@@ -178,6 +184,12 @@
         "online 24/7 monitoring a chytrá domácnost"
       ],
       "products": [
+        {
+          "model": "AquaMaster 9ICP",
+          "vykon": "0,5-3 kW",
+          "cop": "4,0",
+          "pdf": "/pdf/AQ9ICP.pdf"
+        },
         {
           "model": "AquaMaster 17ICP",
           "vykon": "1-5 kW",
