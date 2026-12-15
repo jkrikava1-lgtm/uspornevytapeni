@@ -174,16 +174,11 @@ const CSS = `
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
 body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10pt; color: #1a1a1a; background: #fff; line-height: 1.35; overflow-wrap: break-word; word-break: break-word; }
 @media screen { body { background: #bbb; padding: 24px 16px 60px; } .page { background: #fff; max-width: 210mm; width: 210mm; margin: 0 auto; padding: 15mm 18mm 15mm 18mm; box-shadow: 0 4px 24px rgba(0,0,0,.2); overflow: hidden; } }
-.e { display: inline; outline: none; border-radius: 2px; min-width: 2px; white-space: pre-wrap; word-break: break-word; }
-.e:empty::before { content: attr(data-ph); color: #bbb; font-style: italic; font-weight: 400; pointer-events: none; }
-@media screen { .e:hover { background: #eef4ff; box-shadow: 0 0 0 1px #93b8e0; cursor: text; } .e:focus { background: #e0ecff; box-shadow: 0 0 0 2px #3b82f6; cursor: text; } td.ed { cursor: text; outline: none; } td.ed:hover { background: #f4f8ff !important; outline: 1px dashed #93b8e0; } td.ed:focus { background: #e8f1ff !important; outline: 2px solid #3b82f6; } }
-@media print { .e:empty::before { display: none; } td.ed:hover, td.ed:focus { background: inherit !important; outline: none; } }
 .toolbar { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px; z-index: 999; }
 .toolbar button { border: none; padding: 8px 18px; font-size: 9pt; font-weight: 600; border-radius: 4px; cursor: pointer; letter-spacing: .02em; }
 .btn-print { background: #1B3A5C; color: #fff; }
 .btn-print:hover { background: #C41E2A; }
-.edit-hint { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: rgba(27,58,92,.9); color: #fff; font-size: 8pt; padding: 6px 20px; border-radius: 20px; white-space: nowrap; pointer-events: none; }
-@media print { .toolbar, .edit-hint { display: none; } }
+@media print { .toolbar { display: none; } }
 .header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 4px; margin-bottom: 6px; border-bottom: 2px solid #C41E2A; }
 .header img.logo { height: 50px; }
 .header-right { text-align: right; font-size: 9pt; color: #444; line-height: 1.65; }
@@ -239,7 +234,6 @@ function htmlShell(title: string, body: string, toolbar = true): string {
 </head>
 <body>
 ${toolbar ? '<div class="toolbar"><button class="btn-print" onclick="window.print()">&#128438; Tisk / PDF</button></div>' : ''}
-<div class="edit-hint">Klikni kdekoliv a uprav libovolný text nebo číslo</div>
 <div class="page">${body}</div>
 </body>
 </html>`;
@@ -254,21 +248,21 @@ function headerHtml(logo: string): string {
 }
 
 function footerHtml(datum: string, podpis: string, razitko: string, poznamka: string): string {
-  return `<p class="poznamka ed" contenteditable="true" spellcheck="false">${poznamka}</p>
+  return `<p class="poznamka ed">${poznamka}</p>
 <div class="footer-grid">
-  <div class="footer-item"><h3>Servis</h3><p class="ed" contenteditable="true" spellcheck="false">Záruční i pozáruční servis zajišťuje firma Master Therm.</p></div>
-  <div class="footer-item"><h3>Hranice dodávky</h3><p class="ed" contenteditable="true" spellcheck="false">Rozsah dodávky bude upřesněn po osobní návštěvě v SoD.</p></div>
+  <div class="footer-item"><h3>Servis</h3><p>Záruční i pozáruční servis zajišťuje firma Master Therm.</p></div>
+  <div class="footer-item"><h3>Hranice dodávky</h3><p>Rozsah dodávky bude upřesněn po osobní návštěvě v SoD.</p></div>
   <div class="footer-item"><h3>Záruční podmínky</h3><p>Všeobecné záruční podmínky Master Therm</p></div>
-  <div class="footer-item"><h3>Dodací lhůta</h3><p class="ed" contenteditable="true" spellcheck="false">6 týdnů od podpisu SoD, pokud není v SoD stanoveno jinak.</p></div>
+  <div class="footer-item"><h3>Dodací lhůta</h3><p>6 týdnů od podpisu SoD, pokud není v SoD stanoveno jinak.</p></div>
 </div>
 <div class="meta-tbl-row">
   <div class="meta-tbl">
-    <div class="meta-row"><span class="lbl">Datum:</span><span class="val e" contenteditable="true" spellcheck="false">${datum}</span></div>
+    <div class="meta-row"><span class="lbl">Datum:</span><span class="val e">${datum}</span></div>
     <div class="meta-row"><span class="lbl">Platnost nabídky:</span><span class="val">7 dní</span></div>
   </div>
 </div>
 <div class="podpis-row">
-  <div class="podpis-text ed" contenteditable="true" spellcheck="false"><strong>Jakub Křikava</strong>Úsporné vytápění s.r.o.<br>obchodní a montážní zastoupení MasterTherm s.r.o.<br>777 724 573 &middot; j.krikava@uspornevytapeni.cz</div>
+  <div class="podpis-text ed"><strong>Jakub Křikava</strong>Úsporné vytápění s.r.o.<br>obchodní a montážní zastoupení MasterTherm s.r.o.<br>777 724 573 &middot; j.krikava@uspornevytapeni.cz</div>
   <div class="podpis-imgs"><img class="podpis" src="data:image/png;base64,${podpis}" alt="Podpis"><img class="razitko" src="data:image/png;base64,${razitko}" alt="Razítko"></div>
 </div>`;
 }
@@ -276,10 +270,10 @@ function footerHtml(datum: string, podpis: string, razitko: string, poznamka: st
 function priceRows(schema: number, akumCena: number, bojlerCena: number, trojCena: number, servoCena: number): string {
   let rows = '';
   if (schema === 1 || schema === 6) {
-    rows += `<tr class="item"><td class="name ed" contenteditable="true" spellcheck="false">Akumulační nádoba 100 l</td><td class="price ed" contenteditable="true" spellcheck="false">${fmt(akumCena)}&thinsp;Kč</td><td class="total ed" contenteditable="true" spellcheck="false">${fmt(akumCena)}&thinsp;Kč</td></tr>`;
+    rows += `<tr class="item"><td class="name ed">Akumulační nádoba 100 l</td><td class="price ed">${fmt(akumCena)}&thinsp;Kč</td><td class="total ed">${fmt(akumCena)}&thinsp;Kč</td></tr>`;
   }
   if (schema === 5 || schema === 6) {
-    rows += `<tr class="item"><td class="name ed" contenteditable="true" spellcheck="false">Smaltovaný zásobník TUV s výměníkem 300 l</td><td class="price ed" contenteditable="true" spellcheck="false">${fmt(bojlerCena)}&thinsp;Kč</td><td class="total ed" contenteditable="true" spellcheck="false">${fmt(bojlerCena)}&thinsp;Kč</td></tr>`;
+    rows += `<tr class="item"><td class="name ed">Smaltovaný zásobník TUV s výměníkem 300 l</td><td class="price ed">${fmt(bojlerCena)}&thinsp;Kč</td><td class="total ed">${fmt(bojlerCena)}&thinsp;Kč</td></tr>`;
   }
   return rows;
 }
@@ -287,8 +281,8 @@ function priceRows(schema: number, akumCena: number, bojlerCena: number, trojCen
 function ostatniRows(schema: number, trojCena: number, servoCena: number): string {
   if (schema !== 5 && schema !== 6) return '';
   return `<tr class="g-label"><td colspan="3">Ostatní materiál</td></tr>
-<tr class="item"><td class="name ed" contenteditable="true" spellcheck="false">Ventil trojcestný SF-25-E</td><td class="price ed" contenteditable="true" spellcheck="false">${fmt(trojCena)}&thinsp;Kč</td><td class="total ed" contenteditable="true" spellcheck="false">${fmt(trojCena)}&thinsp;Kč</td></tr>
-<tr class="item"><td class="name ed" contenteditable="true" spellcheck="false">Servopohon pro trojcestný ventil</td><td class="price ed" contenteditable="true" spellcheck="false">${fmt(servoCena)}&thinsp;Kč</td><td class="total ed" contenteditable="true" spellcheck="false">${fmt(servoCena)}&thinsp;Kč</td></tr>`;
+<tr class="item"><td class="name ed">Ventil trojcestný SF-25-E</td><td class="price ed">${fmt(trojCena)}&thinsp;Kč</td><td class="total ed">${fmt(trojCena)}&thinsp;Kč</td></tr>
+<tr class="item"><td class="name ed">Servopohon pro trojcestný ventil</td><td class="price ed">${fmt(servoCena)}&thinsp;Kč</td><td class="total ed">${fmt(servoCena)}&thinsp;Kč</td></tr>`;
 }
 
 // ── AQ GENERATOR ────────────────────────────────────────────────
@@ -346,49 +340,49 @@ ${headerHtml(logo)}
   <div class="spec-left">
     <h2>Specifikace tepelného čerpadla</h2>
     <dl class="spec-dl">
-      <dt>Výrobce</dt><dd class="e" contenteditable="true" spellcheck="false">MasterTherm tepelná čerpadla s.r.o.</dd>
-      <dt>Typ</dt><dd class="e" contenteditable="true" spellcheck="false">${m.spec.replace('AquaMaster-', 'AquaMaster ')}</dd>
-      <dt>Systém</dt><dd class="e" contenteditable="true" spellcheck="false">${isVoda ? 'VODA / VODA' : 'ZEMĚ / VODA'}</dd>
-      <dt>Výkon / příkon / COP (${copLabel})</dt><dd class="e" contenteditable="true" spellcheck="false">${copDisplay}</dd>
-      <dt>Jistič</dt><dd class="e" contenteditable="true" spellcheck="false">${m.jistic}</dd>
-      <dt>Teplota topné vody</dt><dd class="e" contenteditable="true" spellcheck="false">max. 75 °C</dd>
-      <dt>Rozměry (v × š × h)</dt><dd class="e" contenteditable="true" spellcheck="false">${fmtRozmery(m.rozmery)}</dd>
-      <dt>Napájení / kompresor</dt><dd class="e" contenteditable="true" spellcheck="false">${m.kompresor}</dd>
-      <dt>Chladivo</dt><dd class="e" contenteditable="true" spellcheck="false">R290 (propan)</dd>
+      <dt>Výrobce</dt><dd>MasterTherm tepelná čerpadla s.r.o.</dd>
+      <dt>Typ</dt><dd>${m.spec.replace('AquaMaster-', 'AquaMaster ')}</dd>
+      <dt>Systém</dt><dd>${isVoda ? 'VODA / VODA' : 'ZEMĚ / VODA'}</dd>
+      <dt>Výkon / příkon / COP (${copLabel})</dt><dd>${copDisplay}</dd>
+      <dt>Jistič</dt><dd>${m.jistic}</dd>
+      <dt>Teplota topné vody</dt><dd>max. 75 °C</dd>
+      <dt>Rozměry (v × š × h)</dt><dd>${fmtRozmery(m.rozmery)}</dd>
+      <dt>Napájení / kompresor</dt><dd>${m.kompresor}</dd>
+      <dt>Chladivo</dt><dd>R290 (propan)</dd>
     </dl>
   </div>
 </div>
 <table class="polozky"><tbody>
   <tr class="g-label"><td colspan="3">Sestava</td></tr>
   <tr class="item">
-    <td class="name ed" contenteditable="true" spellcheck="false">Tepelné čerpadlo MasterTherm ${modelName}</td>
-    <td class="price"><span class="orig ed" contenteditable="true" spellcheck="false">${fmt(m.cena)}&thinsp;Kč</span><span class="badge">-25%</span></td>
-    <td class="total ed" contenteditable="true" spellcheck="false">${fmt(cenaSleva)}&thinsp;Kč</td>
+    <td class="name ed">Tepelné čerpadlo MasterTherm ${modelName}</td>
+    <td class="price"><span class="orig ed">${fmt(m.cena)}&thinsp;Kč</span><span class="badge">-25%</span></td>
+    <td class="total ed">${fmt(cenaSleva)}&thinsp;Kč</td>
   </tr>
   ${priceRows(schema, AKUM_100, BOJLER_SM, TROJCESTNY, SERVOPOHON)}
   <tr class="g-label"><td colspan="3">Primární okruh</td></tr>
   <tr class="item">
-    <td class="name ed" contenteditable="true" spellcheck="false">${primNazev}</td>
-    <td class="price ed" contenteditable="true" spellcheck="false">${fmt(primCena)}&thinsp;Kč</td>
-    <td class="total ed" contenteditable="true" spellcheck="false">${fmt(primCena)}&thinsp;Kč</td>
+    <td class="name ed">${primNazev}</td>
+    <td class="price ed">${fmt(primCena)}&thinsp;Kč</td>
+    <td class="total ed">${fmt(primCena)}&thinsp;Kč</td>
   </tr>
   <tr class="g-label"><td colspan="3">Volitelná výbava</td></tr>
   <tr class="item">
-    <td class="name ed" contenteditable="true" spellcheck="false">Záruka 7 let</td>
-    <td class="price"><span class="orig ed" contenteditable="true" spellcheck="false">${fmt(m.zaruka)}&thinsp;Kč</span><span class="badge">-100%</span></td>
+    <td class="name ed">Záruka 7 let</td>
+    <td class="price"><span class="orig ed">${fmt(m.zaruka)}&thinsp;Kč</span><span class="badge">-100%</span></td>
     <td class="total"><span class="zdarma">ZDARMA</span></td>
   </tr>
   <tr class="item">
-    <td class="name ed" contenteditable="true" spellcheck="false">Master Therm ON-LINE</td>
-    <td class="price"><span class="orig ed" contenteditable="true" spellcheck="false">${fmt(ONLINE)}&thinsp;Kč</span><span class="badge">-100%</span></td>
+    <td class="name ed">Master Therm ON-LINE</td>
+    <td class="price"><span class="orig ed">${fmt(ONLINE)}&thinsp;Kč</span><span class="badge">-100%</span></td>
     <td class="total"><span class="zdarma">ZDARMA</span></td>
   </tr>
   ${ostatniRows(schema, TROJCESTNY, SERVOPOHON)}
   <tr class="g-label"><td colspan="3">Montáž (do 5 m)</td></tr>
-  <tr class="item"><td class="name ed" contenteditable="true" spellcheck="false">Montáž strojovny (vč. ostatního materiálu)</td><td class="price ed" contenteditable="true" spellcheck="false">${fmt(montazStroj)}&thinsp;Kč</td><td class="total ed" contenteditable="true" spellcheck="false">${fmt(montazStroj)}&thinsp;Kč</td></tr>
-  <tr class="item"><td class="name ed" contenteditable="true" spellcheck="false">Montáž elektroinstalace (vč. ostatního materiálu)</td><td class="price ed" contenteditable="true" spellcheck="false">${fmt(montazElektro)}&thinsp;Kč</td><td class="total ed" contenteditable="true" spellcheck="false">${fmt(montazElektro)}&thinsp;Kč</td></tr>
-  <tr class="sum-bez"><td colspan="2" contenteditable="true" spellcheck="false">CELKEM BEZ DPH</td><td contenteditable="true" spellcheck="false">${fmt(total)}&thinsp;Kč</td></tr>
-  <tr class="sum-dph"><td colspan="2" contenteditable="true" spellcheck="false">CELKEM S DPH 12&thinsp;%</td><td contenteditable="true" spellcheck="false">${fmt(totalDph)}&thinsp;Kč</td></tr>
+  <tr class="item"><td class="name ed">Montáž strojovny (vč. ostatního materiálu)</td><td class="price ed">${fmt(montazStroj)}&thinsp;Kč</td><td class="total ed">${fmt(montazStroj)}&thinsp;Kč</td></tr>
+  <tr class="item"><td class="name ed">Montáž elektroinstalace (vč. ostatního materiálu)</td><td class="price ed">${fmt(montazElektro)}&thinsp;Kč</td><td class="total ed">${fmt(montazElektro)}&thinsp;Kč</td></tr>
+  <tr class="sum-bez"><td colspan="2">CELKEM BEZ DPH</td><td>${fmt(total)}&thinsp;Kč</td></tr>
+  <tr class="sum-dph"><td colspan="2">CELKEM S DPH 12&thinsp;%</td><td>${fmt(totalDph)}&thinsp;Kč</td></tr>
 </tbody></table>
 ${footerHtml(today(), podpis, razitko, poznamka)}`;
 
@@ -427,45 +421,45 @@ ${headerHtml(logo)}
   <div class="spec-left">
     <h2>Specifikace tepelného čerpadla</h2>
     <dl class="spec-dl">
-      <dt>Výrobce</dt><dd class="e" contenteditable="true" spellcheck="false">MasterTherm tepelná čerpadla s.r.o.</dd>
-      <dt>Typ</dt><dd class="e" contenteditable="true" spellcheck="false">${m.spec.replace('BoxAir-', 'BoxAir ')}</dd>
-      <dt>Systém</dt><dd class="e" contenteditable="true" spellcheck="false">VZDUCH / VODA</dd>
-      <dt>Provedení</dt><dd class="e" contenteditable="true" spellcheck="false">kompaktní (jednodílná, venkovní)</dd>
-      <dt>Výkon / příkon / COP (A7/W35)</dt><dd class="e" contenteditable="true" spellcheck="false">${fmtCop(m.cop)}</dd>
-      <dt>Jistič</dt><dd class="e" contenteditable="true" spellcheck="false">${m.jistic}</dd>
-      <dt>Teplota topné vody</dt><dd class="e" contenteditable="true" spellcheck="false">max. 75 °C</dd>
-      <dt>Venkovní teplota</dt><dd class="e" contenteditable="true" spellcheck="false">od +30 °C do –20 °C</dd>
-      <dt>Rozměry (v × š × h)</dt><dd class="e" contenteditable="true" spellcheck="false">${fmtRozmery(m.rozmery)}</dd>
-      <dt>Napájení / kompresor</dt><dd class="e" contenteditable="true" spellcheck="false">Inverter BLDC / 3×400 V</dd>
-      <dt>Chladivo</dt><dd class="e" contenteditable="true" spellcheck="false">R290 (propan)</dd>
+      <dt>Výrobce</dt><dd>MasterTherm tepelná čerpadla s.r.o.</dd>
+      <dt>Typ</dt><dd>${m.spec.replace('BoxAir-', 'BoxAir ')}</dd>
+      <dt>Systém</dt><dd>VZDUCH / VODA</dd>
+      <dt>Provedení</dt><dd>kompaktní (jednodílná, venkovní)</dd>
+      <dt>Výkon / příkon / COP (A7/W35)</dt><dd>${fmtCop(m.cop)}</dd>
+      <dt>Jistič</dt><dd>${m.jistic}</dd>
+      <dt>Teplota topné vody</dt><dd>max. 75 °C</dd>
+      <dt>Venkovní teplota</dt><dd>od +30 °C do –20 °C</dd>
+      <dt>Rozměry (v × š × h)</dt><dd>${fmtRozmery(m.rozmery)}</dd>
+      <dt>Napájení / kompresor</dt><dd>Inverter BLDC / 3×400 V</dd>
+      <dt>Chladivo</dt><dd>R290 (propan)</dd>
     </dl>
   </div>
 </div>
 <table class="polozky"><tbody>
   <tr class="g-label"><td colspan="3">Sestava</td></tr>
   <tr class="item">
-    <td class="name ed" contenteditable="true" spellcheck="false">Tepelné čerpadlo MasterTherm ${modelName}</td>
-    <td class="price"><span class="orig ed" contenteditable="true" spellcheck="false">${fmt(m.cena)}&thinsp;Kč</span><span class="badge">-25%</span></td>
-    <td class="total ed" contenteditable="true" spellcheck="false">${fmt(cenaSleva)}&thinsp;Kč</td>
+    <td class="name ed">Tepelné čerpadlo MasterTherm ${modelName}</td>
+    <td class="price"><span class="orig ed">${fmt(m.cena)}&thinsp;Kč</span><span class="badge">-25%</span></td>
+    <td class="total ed">${fmt(cenaSleva)}&thinsp;Kč</td>
   </tr>
   ${priceRows(schema, AKUM_100, BOJLER_SM, TROJCESTNY, SERVOPOHON)}
   <tr class="g-label"><td colspan="3">Volitelná výbava</td></tr>
   <tr class="item">
-    <td class="name ed" contenteditable="true" spellcheck="false">Záruka 7 let</td>
-    <td class="price"><span class="orig ed" contenteditable="true" spellcheck="false">${fmt(m.zaruka)}&thinsp;Kč</span><span class="badge">-100%</span></td>
+    <td class="name ed">Záruka 7 let</td>
+    <td class="price"><span class="orig ed">${fmt(m.zaruka)}&thinsp;Kč</span><span class="badge">-100%</span></td>
     <td class="total"><span class="zdarma">ZDARMA</span></td>
   </tr>
   <tr class="item">
-    <td class="name ed" contenteditable="true" spellcheck="false">Master Therm ON-LINE</td>
-    <td class="price"><span class="orig ed" contenteditable="true" spellcheck="false">${fmt(ONLINE)}&thinsp;Kč</span><span class="badge">-100%</span></td>
+    <td class="name ed">Master Therm ON-LINE</td>
+    <td class="price"><span class="orig ed">${fmt(ONLINE)}&thinsp;Kč</span><span class="badge">-100%</span></td>
     <td class="total"><span class="zdarma">ZDARMA</span></td>
   </tr>
   ${ostatniRows(schema, TROJCESTNY, SERVOPOHON)}
   <tr class="g-label"><td colspan="3">Montáž (do 5 m)</td></tr>
-  <tr class="item"><td class="name ed" contenteditable="true" spellcheck="false">Montáž strojovny (vč. ostatního materiálu)</td><td class="price ed" contenteditable="true" spellcheck="false">${fmt(montazStroj)}&thinsp;Kč</td><td class="total ed" contenteditable="true" spellcheck="false">${fmt(montazStroj)}&thinsp;Kč</td></tr>
-  <tr class="item"><td class="name ed" contenteditable="true" spellcheck="false">Montáž elektroinstalace (vč. ostatního materiálu)</td><td class="price ed" contenteditable="true" spellcheck="false">${fmt(montazElektro)}&thinsp;Kč</td><td class="total ed" contenteditable="true" spellcheck="false">${fmt(montazElektro)}&thinsp;Kč</td></tr>
-  <tr class="sum-bez"><td colspan="2" contenteditable="true" spellcheck="false">CELKEM BEZ DPH</td><td contenteditable="true" spellcheck="false">${fmt(total)}&thinsp;Kč</td></tr>
-  <tr class="sum-dph"><td colspan="2" contenteditable="true" spellcheck="false">CELKEM S DPH 12&thinsp;%</td><td contenteditable="true" spellcheck="false">${fmt(totalDph)}&thinsp;Kč</td></tr>
+  <tr class="item"><td class="name ed">Montáž strojovny (vč. ostatního materiálu)</td><td class="price ed">${fmt(montazStroj)}&thinsp;Kč</td><td class="total ed">${fmt(montazStroj)}&thinsp;Kč</td></tr>
+  <tr class="item"><td class="name ed">Montáž elektroinstalace (vč. ostatního materiálu)</td><td class="price ed">${fmt(montazElektro)}&thinsp;Kč</td><td class="total ed">${fmt(montazElektro)}&thinsp;Kč</td></tr>
+  <tr class="sum-bez"><td colspan="2">CELKEM BEZ DPH</td><td>${fmt(total)}&thinsp;Kč</td></tr>
+  <tr class="sum-dph"><td colspan="2">CELKEM S DPH 12&thinsp;%</td><td>${fmt(totalDph)}&thinsp;Kč</td></tr>
 </tbody></table>
 ${footerHtml(today(), podpis, razitko, poznamka)}`;
 
