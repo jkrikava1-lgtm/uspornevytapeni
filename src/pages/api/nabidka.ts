@@ -26,12 +26,12 @@ export async function GET({ url }: { url: URL }) {
   }
 }
 
-// POST /api/nabidka/ — volané z formuláře (blob URL)
+// POST /api/nabidka/ — volané z formuláře (blob URL), bez toolbaru
 export async function POST({ request }: { request: Request }) {
   const data = await request.json();
 
   try {
-    const { html } = generateNabidka(parseInput(data));
+    const { html } = generateNabidka({ ...parseInput(data), toolbar: false });
     return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
   } catch (err) {
     console.error('Generator error (POST):', err);

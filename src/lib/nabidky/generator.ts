@@ -143,6 +143,7 @@ export interface KalkulaceInput {
   ohrev_tuv: string;   // 'Ano' | 'Ne'
   topny_system: string; // 'Podlahové topení' | 'Radiátory' | 'Více topných okruhů'
   tepelna_ztrata: string; // '10 kW' | 'Nevím'
+  toolbar?: boolean;   // zobrazit tlačítko Tisk/PDF (default: true)
 }
 
 function getSchema(input: KalkulaceInput): number {
@@ -227,7 +228,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10pt; color: #1a1a
 @media print { .footer-grid, .podpis-row { page-break-inside: avoid; } html, body { width: 100%; margin: 0; padding: 0; } .page { overflow: visible; width: 100%; padding: 5mm 8mm 5mm 8mm; box-shadow: none; margin: 0; max-width: none; } }
 `;
 
-function htmlShell(title: string, body: string): string {
+function htmlShell(title: string, body: string, toolbar = true): string {
   return `<!DOCTYPE html>
 <html lang="cs">
 <head>
@@ -237,7 +238,7 @@ function htmlShell(title: string, body: string): string {
 <style>${CSS}</style>
 </head>
 <body>
-<div class="toolbar"><button class="btn-print" onclick="window.print()">&#128438; Tisk / PDF</button></div>
+${toolbar ? '<div class="toolbar"><button class="btn-print" onclick="window.print()">&#128438; Tisk / PDF</button></div>' : ''}
 <div class="edit-hint">Klikni kdekoliv a uprav libovolný text nebo číslo</div>
 <div class="page">${body}</div>
 </body>
@@ -291,7 +292,7 @@ function ostatniRows(schema: number, trojCena: number, servoCena: number): strin
 }
 
 // ── AQ GENERATOR ────────────────────────────────────────────────
-function generateAq(input: KalkulaceInput): string {
+function generateAq(input: KalkulaceInput, toolbar: boolean): string {
   const schema = getSchema(input);
   const source = getSource(input) as 'kolektor' | 'vrt' | 'voda';
   const kw = parseZtrata(input);
@@ -391,11 +392,11 @@ ${headerHtml(logo)}
 </tbody></table>
 ${footerHtml(today(), podpis, razitko, poznamka)}`;
 
-  return htmlShell(`Nabídka – ${modelName}`, body);
+  return htmlShell(`Nabídka – ${modelName}`, body, toolbar);
 }
 
 // ── BA GENERATOR ────────────────────────────────────────────────
-function generateBa(input: KalkulaceInput): string {
+function generateBa(input: KalkulaceInput, toolbar: boolean): string {
   const schema = getSchema(input);
   const kw = parseZtrata(input);
   const mkey = selectBaModel(kw);
@@ -468,18 +469,19 @@ ${headerHtml(logo)}
 </tbody></table>
 ${footerHtml(today(), podpis, razitko, poznamka)}`;
 
-  return htmlShell(`Nabídka – ${modelName}`, body);
+  return htmlShell(`Nabídka – ${modelName}`, body, toolbar);
 }
 
 // ── EXPORT ──────────────────────────────────────────────────────
 export function generateNabidka(input: KalkulaceInput): { html: string; modelName: string } {
+  const toolbar = input.toolbar !== false;
   const source = getSource(input);
   const kw = parseZtrata(input);
   if (source === 'ba') {
     const mkey = selectBaModel(kw);
-    return { html: generateBa(input), modelName: BOXAIR[mkey].name.replace('BoxAir-', 'BoxAir ') };
+    return { html: generateBa(input, toolbar), modelName: BOXAIR[mkey].name.replace('BoxAir-', 'BoxAir ') };
   } else {
     const mkey = selectAqModel(kw);
-    return { html: generateAq(input), modelName: AQUAMASTER[mkey].name.replace('AquaMaster-', 'AquaMaster ') };
+    return { html: generateAq(input, toolbar), modelName: AQUAMASTER[mkey].name.replace('AquaMaster-', 'AquaMaster ') };
   }
 }
