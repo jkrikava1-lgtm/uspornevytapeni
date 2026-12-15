@@ -248,7 +248,7 @@ function headerHtml(logo: string): string {
 }
 
 function footerHtml(datum: string, podpis: string, razitko: string, poznamka: string): string {
-  return `<p class="poznamka ed">${poznamka}</p>
+  return `<p class="poznamka ed"><strong>Cenová nabídka je předběžná a bude upřesněna po osobní návštěvě instalace.</strong> ${poznamka}</p>
 <div class="footer-grid">
   <div class="footer-item"><h3>Servis</h3><p>Záruční i pozáruční servis zajišťuje firma Master Therm.</p></div>
   <div class="footer-item"><h3>Hranice dodávky</h3><p>Rozsah dodávky bude upřesněn po osobní návštěvě v SoD.</p></div>
