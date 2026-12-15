@@ -168,24 +168,7 @@ import data from '../data/cenova-kalkulace.json';
       <div id="step-6" class="step-panel hidden">
         <button class="back-btn" data-target="5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg> {data.back_button}</button>
 
-        <!-- Cenový odhad -->
-        <div class="mt-5 mb-7 p-5 rounded-xl bg-brand-50 border border-brand-200">
-          <p class="text-xs font-semibold text-brand-600 uppercase tracking-widest mb-2">{data.step6_price_label}</p>
-          <p id="price-range" class="text-3xl font-extrabold text-charcoal-900 mb-1">—</p>
-          <p id="price-note" class="text-sm text-charcoal-500 mb-3"></p>
-          <div class="space-y-2 mt-1">
-            <div class="flex items-center gap-2 text-sm text-charcoal-600 bg-white/80 rounded-lg px-3 py-2 border border-brand-100">
-              <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              <a id="nzu-uver-text" href="/dotace#bezurocny-uver" target="_blank" class="hover:text-brand-600 hover:underline transition-colors">Bezúročný úvěr NZÚ až 400 000 Kč (RPSN 0 %)</a>
-            </div>
-            <div class="flex items-center gap-2 text-sm text-charcoal-600 bg-white/80 rounded-lg px-3 py-2 border border-brand-100">
-              <svg class="w-4 h-4 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              <a href="/dotace#nzu-light" target="_blank" class="hover:text-brand-600 hover:underline transition-colors">Nebo přímá dotace 150 000 Kč (NZÚ Light – zranitelné domácnosti)</a>
-            </div>
-          </div>
-        </div>
-
-        <h2 class="text-2xl font-extrabold text-charcoal-900 mb-2">Nabídka je připravena</h2>
+        <h2 class="text-2xl font-extrabold text-charcoal-900 mb-2 mt-5">Nabídka je připravena</h2>
         <p class="text-charcoal-500 text-sm mb-6">Otevřete ji hned v prohlížeči, nebo nám zanechte kontakt a my se vám ozveme.</p>
 
         <!-- Primární CTA: zobrazit ihned -->
@@ -283,29 +266,6 @@ import data from '../data/cenova-kalkulace.json';
   // Každý krok hlásíme jen jednou za návštěvu, i když se člověk vrátí tlačítkem zpět.
   const odeslaneKroky = new Set<number>();
 
-  const DOTACE_UVER: Record<string, string> = {
-    'Vzduch-voda': 'Bezúročný úvěr NZÚ až 350 000 Kč (RPSN 0 %)',
-  };
-
-  const CENY: Record<string, { cena: string; poznamka: string }> = {
-    'Vzduch-voda':                   { cena: 'od 239 900 Kč', poznamka: 'montáž na klíč, DPH, záruka 7 let, online monitoring' },
-    'Voda-voda':                     { cena: 'od 295 900 Kč', poznamka: 'cena na klíč, cena studny není zahrnuta' },
-    'Země-voda, vrt':                { cena: 'od 336 000 Kč', poznamka: 'cena na klíč, vrt zvlášť (cca 2 000–2 500 Kč/m)' },
-    'Země-voda, plošný kolektor':    { cena: 'od 336 000 Kč', poznamka: 'cena na klíč včetně výkopových prací' },
-    'Nevím':                         { cena: 'od 239 900 Kč', poznamka: 'závisí na zvoleném typu tepelného čerpadla' },
-  };
-
-  function updatePricePreview() {
-    const typ = answers['typ_tc'] || 'Nevím';
-    const data = CENY[typ] || CENY['Nevím'];
-    const rangeEl = document.getElementById('price-range');
-    const noteEl = document.getElementById('price-note');
-    const uverEl = document.getElementById('nzu-uver-text');
-    if (rangeEl) rangeEl.textContent = data.cena;
-    if (noteEl) noteEl.textContent = data.poznamka;
-    if (uverEl) uverEl.textContent = DOTACE_UVER[typ] || 'Bezúročný úvěr NZÚ až 400 000 Kč (RPSN 0 %)';
-  }
-
   function showStep(n: number) {
     document.querySelectorAll('.step-panel').forEach(el => el.classList.add('hidden'));
     const el = document.getElementById(`step-${n}`);
@@ -325,7 +285,6 @@ import data from '../data/cenova-kalkulace.json';
       odeslaneKroky.add(n);
       uvTrack('kalkulace_krok_' + n, { krok: n });
     }
-    if (n === 6) updatePricePreview();
     // Po odpovědi nescrollujeme na začátek stránky – tam je jen hero a člověk
     // musí znovu hledat otázku. Měření v Clarity na tom ukazovalo 172 mrtvých
     // a 79 zuřivých kliků do hera. Místo toho posuneme na ukazatel kroku tak,
