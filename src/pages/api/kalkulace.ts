@@ -1,6 +1,7 @@
 export const prerender = false;
 
 import nodemailer from 'nodemailer';
+import { generateNabidka } from '../../lib/nabidky/generator';
 
 export async function POST({ request }: { request: Request }) {
   const data = await request.json();
@@ -13,6 +14,23 @@ export async function POST({ request }: { request: Request }) {
 
   if (!host || !user || !pass) {
     return Response.json({ error: 'SMTP not configured' }, { status: 500 });
+  }
+
+  // Vygeneruj nabídku
+  let nabidkaHtml = '';
+  let modelName = '';
+  try {
+    const result = generateNabidka({
+      typ_tc:         data.typ_tc         ?? 'Vzduch-voda',
+      ohrev_tuv:      data.ohrev_tuv      ?? 'Ne',
+      topny_system:   data.topny_system   ?? 'Podlahové topení',
+      tepelna_ztrata: data.tepelna_ztrata ?? '10 kW',
+    });
+    nabidkaHtml = result.html;
+    modelName   = result.modelName;
+  } catch (err) {
+    console.error('Generator error:', err);
+    // Pokračuj bez přílohy
   }
 
   const transporter = nodemailer.createTransport({
@@ -31,6 +49,7 @@ Topný systém:       ${data.topny_system ?? '–'}
 Typ TČ:             ${data.typ_tc ?? '–'}
 Tepelná ztráta:     ${data.tepelna_ztrata ?? '–'}
 Vytápěná plocha:    ${data.plocha ?? '–'}
+Model (návrh):      ${modelName || '–'}
 
 Kontakt
 -------
@@ -41,13 +60,20 @@ Obec:     ${data.obec}
 Souhlas s obch. sděleními: ${data.souhlas_obchodni ? 'Ano' : 'Ne'}
 `.trim();
 
+  const attachments = nabidkaHtml ? [{
+    filename: `Nabidka-${modelName.replace(/\s+/g, '-')}-${data.jmeno?.replace(/\s+/g, '-') ?? 'klient'}.html`,
+    content: nabidkaHtml,
+    contentType: 'text/html',
+  }] : [];
+
   try {
     await transporter.sendMail({
       from: `"Úsporné vytápění" <${from}>`,
       to: 'info@uspornevytapeni.cz',
       replyTo: data.email,
-      subject: `Kalkulace TČ: ${data.jmeno} (${data.obec})`,
+      subject: `Kalkulace TČ: ${data.jmeno} (${data.obec})${modelName ? ` – ${modelName}` : ''}`,
       text: body,
+      attachments,
     });
   } catch (err) {
     console.error('SMTP error:', err);

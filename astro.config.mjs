@@ -76,7 +76,9 @@ export default defineConfig({
   site: 'https://uspornevytapeni.cz',
   trailingSlash: 'always',
   output: 'static',
-  adapter: vercel(),
+  adapter: vercel({
+    includeFiles: ['src/assets/nabidky/**/*'],
+  }),
   integrations: [
     sitemap({
       serialize(item) {
