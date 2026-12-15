@@ -100,25 +100,32 @@
       ]
     },
     {
-      "id": "aquamaster-inverter-p",
+      "id": "aquamaster-inverter-p-small",
       "number": 2,
       "numberStyle": "white",
       "title": "AquaMaster Inverter P",
-      "subtitle": "Propanové (R290) · 1-70 kW",
+      "subtitle": "Propanové (R290) · 1-8 kW · jednofázové",
       "bannerImage": "/images/produkty/aquamaster-inverter-p-banner.webp",
       "bannerGradient": "from-green-700 to-green-900",
       "bannerOverlay": "from-green-800 via-green-800/80",
       "subtitleColor": "text-green-100",
       "productImages": [
-        "/images/produkty/aqip-oba.webp"
+        "/images/produkty/aqm-small-ip.webp"
       ],
       "description": "AquaMaster Inverter P je propanová řada tepelných čerpadel země-voda s chladivem R290. Přírodní chladivo s minimálním dopadem na životní prostředí (GWP = 3). Max. teplota topné vody 75 °C. Energetická třída A+++.",
       "features": [
         "přírodní chladivo R290 (propan) - GWP = 3, ekologicky šetrné",
         "max. teplota topné vody 75 °C - vhodné i pro radiátorové systémy",
-        "energetická třída A+++ u všech modelů"
+        "energetická třída A+++ u všech modelů",
+        "jednofázové napájení 1×230 V"
       ],
       "products": [
+        {
+          "model": "AquaMaster 9IP",
+          "vykon": "0,5-3 kW",
+          "cop": "4,2",
+          "pdf": "/pdf/AQ9IP.pdf"
+        },
         {
           "model": "AquaMaster 17IP",
           "vykon": "1-5 kW",
@@ -130,7 +137,30 @@
           "vykon": "2-8 kW",
           "cop": "4,8",
           "pdf": "/pdf/AQ22IP.pdf"
-        },
+        }
+      ]
+    },
+    {
+      "id": "aquamaster-inverter-p",
+      "number": 3,
+      "numberStyle": "white",
+      "title": "AquaMaster Inverter P",
+      "subtitle": "Propanové (R290) · 3-70 kW · třífázové",
+      "bannerImage": "/images/produkty/aquamaster-inverter-p-banner.webp",
+      "bannerGradient": "from-green-700 to-green-900",
+      "bannerOverlay": "from-green-800 via-green-800/80",
+      "subtitleColor": "text-green-100",
+      "productImages": [
+        "/images/produkty/aqip-oba.webp"
+      ],
+      "description": "AquaMaster Inverter P je propanová řada tepelných čerpadel země-voda s chladivem R290. Přírodní chladivo s minimálním dopadem na životní prostředí (GWP = 3). Max. teplota topné vody 75 °C. Energetická třída A+++.",
+      "features": [
+        "přírodní chladivo R290 (propan) - GWP = 3, ekologicky šetrné",
+        "max. teplota topné vody 75 °C - vhodné i pro radiátorové systémy",
+        "energetická třída A+++ u všech modelů",
+        "třífázové napájení 3×400 V"
+      ],
+      "products": [
         {
           "model": "AquaMaster 30IP",
           "vykon": "3-12 kW",
@@ -159,7 +189,7 @@
     },
     {
       "id": "aquamaster-combi-p",
-      "number": 3,
+      "number": 4,
       "numberStyle": "white",
       "title": "AquaMaster Inverter Combi P",
       "subtitle": "Propanové all-in-one (R290) · 1-8 kW",
