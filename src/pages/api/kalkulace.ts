@@ -78,6 +78,19 @@ export async function POST({ request }: { request: Request }) {
   </div>
 </div></body></html>`;
 
+  const customerHtml = nabidkaUrl ? `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="font-family:Arial,sans-serif;color:#1a1a1a;background:#f5f5f5;padding:24px">
+<div style="max-width:520px;margin:0 auto;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)">
+  <div style="background:#1B3A5C;padding:20px 28px">
+    <h1 style="margin:0;color:#fff;font-size:20px">Va&#353;e p&#345;edb&#283;&#382;n&#225; nab&#237;dka</h1>
+  </div>
+  <div style="padding:24px 28px">
+    <p style="margin:0 0 20px;font-size:14px">Dobr&#253; den, ${data.jmeno},</p>
+    <p style="margin:0 0 24px;font-size:14px;line-height:1.6">d&#283;kujeme za v&#225;&#353; z&#225;jem o tepeln&#233; &#269;erpadlo MasterTherm. P&#345;ikl&#225;d&#225;me va&#353;i p&#345;edb&#283;&#382;nou cenovou nab&#237;dku.</p>
+    <div style="text-align:center"><a href="${nabidkaUrl}" style="display:inline-block;padding:12px 28px;background:#C41E2A;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:6px">Zobrazit nab&#237;dku &rarr;</a></div>
+    <p style="margin-top:24px;font-size:13px;color:#666;line-height:1.6">Nab&#237;dka je p&#345;edb&#283;&#382;n&#225; a bude up&#345;esn&#283;na po osobn&#237; n&#225;v&#353;t&#283;v&#283; instalace. Rádi zodpov&#237;me ve&#353;ker&#233; dotazy.<br><br>S pozdravem,<br><strong>T&#253;m &#218;sporn&#233; vyt&#225;p&#283;n&#237;</strong><br>777 724 573 &middot; info@uspornevytapeni.cz</p>
+  </div>
+</div></body></html>` : '';
+
   try {
     await transporter.sendMail({
       from: `"Úsporné vytápění" <${from}>`,
@@ -87,6 +100,15 @@ export async function POST({ request }: { request: Request }) {
       text: textBody,
       html: htmlBody,
     });
+    if (data.email && customerHtml) {
+      await transporter.sendMail({
+        from: `"Úsporné vytápění" <${from}>`,
+        to: data.email,
+        subject: `Vaše předběžná nabídka tepelného čerpadla${modelName ? ` – ${modelName}` : ''}`,
+        html: customerHtml,
+        text: `Dobrý den, ${data.jmeno},\n\ndíky za zájem o tepelné čerpadlo MasterTherm.\n\nVaši nabídku si můžete prohlédnout zde:\n${nabidkaUrl}\n\nS pozdravem,\nTým Úsporné vytápění\n777 724 573 · info@uspornevytapeni.cz`,
+      });
+    }
   } catch (err) {
     console.error('SMTP error:', err);
     return Response.json({ error: 'Email send failed' }, { status: 500 });
