@@ -363,8 +363,8 @@ ${headerHtml(logo)}
   <tr class="g-label"><td colspan="3">Primární okruh</td></tr>
   <tr class="item">
     <td class="name ed">${primNazev}</td>
-    <td class="price ed">${fmt(primCena)}&thinsp;Kč</td>
-    <td class="total ed">${fmt(primCena)}&thinsp;Kč</td>
+    <td class="price ed">cca&thinsp;${fmt(primCena)}&thinsp;Kč</td>
+    <td class="total ed">cca&thinsp;${fmt(primCena)}&thinsp;Kč</td>
   </tr>
   <tr class="g-label"><td colspan="3">Volitelná výbava</td></tr>
   <tr class="item">
