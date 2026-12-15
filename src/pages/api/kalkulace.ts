@@ -16,20 +16,20 @@ export async function POST({ request }: { request: Request }) {
     return Response.json({ error: 'SMTP not configured' }, { status: 500 });
   }
 
-  let nabidkaHtml = '';
   let modelName = '';
+  let nabidkaUrl = '';
   try {
-    const result = generateNabidka({
+    const params = {
       typ_tc:         data.typ_tc         ?? 'Vzduch-voda',
       ohrev_tuv:      data.ohrev_tuv      ?? 'Ne',
       topny_system:   data.topny_system   ?? 'Podlahové topení',
       tepelna_ztrata: data.tepelna_ztrata ?? '10 kW',
-    });
-    nabidkaHtml = result.html;
-    modelName   = result.modelName;
+    };
+    modelName  = generateNabidka(params).modelName;
+    const d    = Buffer.from(JSON.stringify(params)).toString('base64url');
+    nabidkaUrl = `https://uspornevytapeni.cz/api/nabidka/?d=${d}`;
   } catch (err) {
     console.error('Generator error:', err);
-    // Pokračuj bez přílohy
   }
 
   const transporter = nodemailer.createTransport({
@@ -49,6 +49,7 @@ Typ TČ:             ${data.typ_tc ?? '–'}
 Tepelná ztráta:     ${data.tepelna_ztrata ?? '–'}
 Vytápěná plocha:    ${data.plocha ?? '–'}
 Model (návrh):      ${modelName || '–'}
+${nabidkaUrl ? `\nNabídka online:     ${nabidkaUrl}` : ''}
 
 Kontakt
 -------
@@ -59,12 +60,6 @@ Obec:     ${data.obec}
 Souhlas s obch. sděleními: ${data.souhlas_obchodni ? 'Ano' : 'Ne'}
 `.trim();
 
-  const attachments = nabidkaHtml ? [{
-    filename: `Nabidka-${modelName.replace(/\s+/g, '-')}-${data.jmeno?.replace(/\s+/g, '-') ?? 'klient'}.html`,
-    content: nabidkaHtml,
-    contentType: 'text/html',
-  }] : [];
-
   try {
     await transporter.sendMail({
       from: `"Úsporné vytápění" <${from}>`,
@@ -72,7 +67,6 @@ Souhlas s obch. sděleními: ${data.souhlas_obchodni ? 'Ano' : 'Ne'}
       replyTo: data.email,
       subject: `Kalkulace TČ: ${data.jmeno} (${data.obec})${modelName ? ` – ${modelName}` : ''}`,
       text: body,
-      attachments,
     });
   } catch (err) {
     console.error('SMTP error:', err);
