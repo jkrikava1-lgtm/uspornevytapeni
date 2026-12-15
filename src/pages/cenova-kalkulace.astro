@@ -171,12 +171,18 @@ import data from '../data/cenova-kalkulace.json';
         <h2 class="text-2xl font-extrabold text-charcoal-900 mb-2 mt-5">Nabídka je připravena</h2>
         <p class="text-charcoal-500 text-sm mb-6">Otevřete ji hned v prohlížeči, nebo nám zanechte e-mail a my vám ji hned pošleme.</p>
 
-        <!-- Primární CTA: zobrazit ihned -->
-        <button id="btn-view" class="w-full flex items-center justify-center gap-3 px-6 py-4 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-xl transition-colors text-base">
-          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          <span id="btn-view-label">Zobrazit nabídku v prohlížeči</span>
-          <svg id="btn-view-spin" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/></svg>
-        </button>
+        <!-- Primární CTA: zobrazit ihned + nová kalkulace -->
+        <div class="grid grid-cols-2 gap-3">
+          <button id="btn-view" class="flex items-center justify-center gap-2 px-4 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-xl transition-colors text-sm">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span id="btn-view-label">Zobrazit nabídku</span>
+            <svg id="btn-view-spin" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/></svg>
+          </button>
+          <button id="btn-new-calc" class="flex items-center justify-center gap-2 px-4 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors text-sm">
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            Nová kalkulace
+          </button>
+        </div>
         <p id="btn-view-err" class="hidden mt-2 text-sm text-red-600 text-center">Generování selhalo, zkuste to prosím znovu.</p>
 
         <!-- Oddělovač -->
@@ -365,13 +371,17 @@ import data from '../data/cenova-kalkulace.json';
     showStep(6);
   });
 
-  document.getElementById('btn-restart')?.addEventListener('click', () => {
+  function restartKalkulace() {
     Object.keys(answers).forEach(k => delete answers[k]);
     document.querySelectorAll<HTMLInputElement>('#f-jmeno, #f-telefon, #f-email, #f-obec').forEach(el => { el.value = ''; });
     (document.getElementById('f-souhlas') as HTMLInputElement).checked = false;
     document.querySelectorAll('.choice-card, .choice-card--help').forEach(c => c.classList.remove('selected'));
     showStep(1);
-  });
+  }
+
+  document.getElementById('btn-new-calc')?.addEventListener('click', restartKalkulace);
+
+  document.getElementById('btn-restart')?.addEventListener('click', restartKalkulace);
 
   document.getElementById('btn-view')?.addEventListener('click', async () => {
     const btn = document.getElementById('btn-view') as HTMLButtonElement;
