@@ -185,13 +185,30 @@ import data from '../data/cenova-kalkulace.json';
           </div>
         </div>
 
-        <h2 class="text-2xl font-extrabold text-charcoal-900 mb-2">{data.step6_title}</h2>
-        <p class="text-charcoal-500 text-sm mb-8">{data.step6_desc}</p>
-        <div class="space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <h2 class="text-2xl font-extrabold text-charcoal-900 mb-2">Nabídka je připravena</h2>
+        <p class="text-charcoal-500 text-sm mb-6">Otevřete ji hned v prohlížeči, nebo nám zanechte kontakt a my se vám ozveme.</p>
+
+        <!-- Primární CTA: zobrazit ihned -->
+        <button id="btn-view" class="w-full flex items-center justify-center gap-3 px-6 py-4 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-xl transition-colors text-base">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span id="btn-view-label">Zobrazit nabídku v prohlížeči</span>
+          <svg id="btn-view-spin" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/></svg>
+        </button>
+        <p id="btn-view-err" class="hidden mt-2 text-sm text-red-600 text-center">Generování selhalo, zkuste to prosím znovu.</p>
+
+        <!-- Oddělovač -->
+        <div class="flex items-center gap-3 my-6">
+          <div class="flex-1 h-px bg-gray-200"></div>
+          <span class="text-xs text-charcoal-400 font-medium uppercase tracking-wider">nebo zanechte kontakt</span>
+          <div class="flex-1 h-px bg-gray-200"></div>
+        </div>
+
+        <!-- Sekundární: kontaktní formulář -->
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-sm font-semibold text-charcoal-800 mb-2">{data.step6_label_jmeno}</label>
-              <input type="text" id="f-jmeno" required autocomplete="name" placeholder={data.step6_placeholder_jmeno} class="w-full px-4 py-3 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors" />
+              <input type="text" id="f-jmeno" autocomplete="name" placeholder={data.step6_placeholder_jmeno} class="w-full px-4 py-3 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors" />
             </div>
             <div>
               <label class="block text-sm font-semibold text-charcoal-800 mb-2">{data.step6_label_telefon}</label>
@@ -206,7 +223,7 @@ import data from '../data/cenova-kalkulace.json';
             <label class="block text-sm font-semibold text-charcoal-800 mb-2">{data.step6_label_obec}</label>
             <input type="text" id="f-obec" autocomplete="address-level2" placeholder={data.step6_placeholder_obec} class="w-full px-4 py-3 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors" />
           </div>
-          <div class="flex items-start gap-3 pt-2">
+          <div class="flex items-start gap-3 pt-1">
             <input type="checkbox" id="f-souhlas" class="mt-1 w-4 h-4 accent-brand-500 flex-shrink-0" />
             <label for="f-souhlas" class="text-xs text-charcoal-500 leading-relaxed cursor-pointer">{data.step6_souhlas}</label>
           </div>
@@ -217,7 +234,7 @@ import data from '../data/cenova-kalkulace.json';
           data-submit-loading={data.submit_loading}
           data-submit-label={data.submit_button}
         ></div>
-        <button id="btn-submit" class="mt-8 inline-flex items-center justify-center px-8 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-md transition-colors w-full sm:w-auto">
+        <button id="btn-submit" class="mt-5 inline-flex items-center justify-center px-6 py-3 bg-gray-800 hover:bg-gray-900 text-white font-semibold rounded-md transition-colors w-full sm:w-auto">
           <span id="btn-submit-label">{data.submit_button}</span>
           <svg id="btn-submit-icon" class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
           <svg id="btn-submit-spin" class="hidden w-4 h-4 ml-2 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"/></svg>
@@ -380,6 +397,40 @@ import data from '../data/cenova-kalkulace.json';
     }
     answers['tepelna_ztrata'] = ztrataNevis.checked ? 'Nevím' : slider.value + ' kW';
     showStep(6);
+  });
+
+  document.getElementById('btn-view')?.addEventListener('click', async () => {
+    const btn = document.getElementById('btn-view') as HTMLButtonElement;
+    const labelEl = document.getElementById('btn-view-label')!;
+    const spinEl = document.getElementById('btn-view-spin')!;
+    const errEl = document.getElementById('btn-view-err')!;
+    btn.disabled = true;
+    labelEl.textContent = 'Generuji nabídku…';
+    spinEl.classList.remove('hidden');
+    errEl.classList.add('hidden');
+    try {
+      const jmeno = (document.getElementById('f-jmeno') as HTMLInputElement).value.trim() || 'Zákazník';
+      const res = await fetch('/api/nabidka/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...answers, jmeno })
+      });
+      if (!res.ok) throw new Error('server error');
+      const html = await res.text();
+      const blob = new Blob([html], { type: 'text/html; charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+      uvTrack('kalkulace_nabidka_zobrazena', {
+        typ_tc: answers['typ_tc'] || '',
+        tepelna_ztrata: answers['tepelna_ztrata'] || ''
+      });
+    } catch {
+      errEl.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      labelEl.textContent = 'Zobrazit nabídku v prohlížeči';
+      spinEl.classList.add('hidden');
+    }
   });
 
   document.getElementById('btn-submit')?.addEventListener('click', async () => {
