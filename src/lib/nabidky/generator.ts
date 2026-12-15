@@ -148,7 +148,7 @@ export interface KalkulaceInput {
 
 function getSchema(input: KalkulaceInput): number {
   const tuv = input.ohrev_tuv === 'Ano';
-  const akum = input.topny_system === 'Podlahové topení' || input.topny_system === 'Více topných okruhů';
+  const akum = input.topny_system === 'Více topných okruhů';
   if (!tuv && !akum) return 0;
   if (!tuv && akum)  return 1;
   if (tuv  && !akum) return 5;
