@@ -1,7 +1,7 @@
 export const prerender = false;
 
 import nodemailer from 'nodemailer';
-import { generateNabidka, setSiteOrigin } from '../../lib/nabidky/generator';
+import { generateNabidka } from '../../lib/nabidky/generator';
 
 export async function POST({ request }: { request: Request }) {
   const data = await request.json();
@@ -16,12 +16,10 @@ export async function POST({ request }: { request: Request }) {
     return Response.json({ error: 'SMTP not configured' }, { status: 500 });
   }
 
-  // Vygeneruj nabídku
-  setSiteOrigin(new URL(request.url).origin);
   let nabidkaHtml = '';
   let modelName = '';
   try {
-    const result = await generateNabidka({
+    const result = generateNabidka({
       typ_tc:         data.typ_tc         ?? 'Vzduch-voda',
       ohrev_tuv:      data.ohrev_tuv      ?? 'Ne',
       topny_system:   data.topny_system   ?? 'Podlahové topení',

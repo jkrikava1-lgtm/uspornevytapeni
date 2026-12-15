@@ -76,7 +76,18 @@ export default defineConfig({
   site: 'https://uspornevytapeni.cz',
   trailingSlash: 'always',
   output: 'static',
-  adapter: vercel(),
+  adapter: vercel({
+    includeFiles: [
+      'public/images/nabidky/logo.png',
+      'public/images/nabidky/podpis.png',
+      'public/images/nabidky/razitko.png',
+      'public/images/nabidky/aqm_small.png',
+      'public/images/nabidky/aqm_large.png',
+      'public/images/nabidky/ba_small.png',
+      'public/images/nabidky/ba_large.png',
+      'public/images/nabidky/ba_60.png',
+    ],
+  }),
   integrations: [
     sitemap({
       serialize(item) {

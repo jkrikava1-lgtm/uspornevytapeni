@@ -124,16 +124,15 @@ function today(): string {
 }
 
 // ── ASSETS ──────────────────────────────────────────────────────
-let _siteOrigin = 'https://uspornevytapeni.cz';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-export function setSiteOrigin(origin: string) { _siteOrigin = origin; }
+// setSiteOrigin kept for API compatibility (no longer needed)
+export function setSiteOrigin(_origin: string) {}
 
-async function loadAsset(name: string): Promise<string> {
-  const url = `${_siteOrigin}/images/nabidky/${name}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Asset fetch failed: ${url} → ${res.status}`);
-  const buf = await res.arrayBuffer();
-  return Buffer.from(buf).toString('base64');
+function loadAsset(name: string): string {
+  const p = join(process.cwd(), 'public', 'images', 'nabidky', name);
+  return readFileSync(p).toString('base64');
 }
 
 // ── SCHEMA / SOURCE MAPPING ──────────────────────────────────────
@@ -292,7 +291,7 @@ function ostatniRows(schema: number, trojCena: number, servoCena: number): strin
 }
 
 // ── AQ GENERATOR ────────────────────────────────────────────────
-async function generateAq(input: KalkulaceInput): Promise<string> {
+function generateAq(input: KalkulaceInput): string {
   const schema = getSchema(input);
   const source = getSource(input) as 'kolektor' | 'vrt' | 'voda';
   const kw = parseZtrata(input);
@@ -301,12 +300,10 @@ async function generateAq(input: KalkulaceInput): Promise<string> {
   const isVoda = source === 'voda';
   const isSmall = mkey === '9IP' || mkey === '17IP' || mkey === '22IP';
 
-  const [logo, product, podpis, razitko] = await Promise.all([
-    loadAsset('logo.png'),
-    loadAsset(isSmall ? 'aqm_small.png' : 'aqm_large.png'),
-    loadAsset('podpis.png'),
-    loadAsset('razitko.png'),
-  ]);
+  const logo    = loadAsset('logo.png');
+  const product = loadAsset(isSmall ? 'aqm_small.png' : 'aqm_large.png');
+  const podpis  = loadAsset('podpis.png');
+  const razitko = loadAsset('razitko.png');
 
   const cenaSleva = Math.round(m.cena * 0.75);
   const [montazStroj, montazElektro] = MONTAZ[`aq-${schema}`];
@@ -398,19 +395,17 @@ ${footerHtml(today(), podpis, razitko, poznamka)}`;
 }
 
 // ── BA GENERATOR ────────────────────────────────────────────────
-async function generateBa(input: KalkulaceInput): Promise<string> {
+function generateBa(input: KalkulaceInput): string {
   const schema = getSchema(input);
   const kw = parseZtrata(input);
   const mkey = selectBaModel(kw);
   const m = BOXAIR[mkey];
 
   const productFile = mkey === '22IP' || mkey === '26IP' ? 'ba_small.png' : mkey === '60IP' ? 'ba_60.png' : 'ba_large.png';
-  const [logo, podpis, razitko, product] = await Promise.all([
-    loadAsset('logo.png'),
-    loadAsset('podpis.png'),
-    loadAsset('razitko.png'),
-    loadAsset(productFile),
-  ]);
+  const logo    = loadAsset('logo.png');
+  const podpis  = loadAsset('podpis.png');
+  const razitko = loadAsset('razitko.png');
+  const product = loadAsset(productFile);
 
   const cenaSleva = Math.round(m.cena * 0.75);
   let [montazStroj, montazElektro] = MONTAZ[`ba-${schema}`];
@@ -477,14 +472,14 @@ ${footerHtml(today(), podpis, razitko, poznamka)}`;
 }
 
 // ── EXPORT ──────────────────────────────────────────────────────
-export async function generateNabidka(input: KalkulaceInput): Promise<{ html: string; modelName: string }> {
+export function generateNabidka(input: KalkulaceInput): { html: string; modelName: string } {
   const source = getSource(input);
   const kw = parseZtrata(input);
   if (source === 'ba') {
     const mkey = selectBaModel(kw);
-    return { html: await generateBa(input), modelName: BOXAIR[mkey].name.replace('BoxAir-', 'BoxAir ') };
+    return { html: generateBa(input), modelName: BOXAIR[mkey].name.replace('BoxAir-', 'BoxAir ') };
   } else {
     const mkey = selectAqModel(kw);
-    return { html: await generateAq(input), modelName: AQUAMASTER[mkey].name.replace('AquaMaster-', 'AquaMaster ') };
+    return { html: generateAq(input), modelName: AQUAMASTER[mkey].name.replace('AquaMaster-', 'AquaMaster ') };
   }
 }
