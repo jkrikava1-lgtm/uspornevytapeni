@@ -400,7 +400,7 @@ import data from '../data/cenova-kalkulace.json';
     const souhlas = (document.getElementById('f-souhlas') as HTMLInputElement).checked;
     const errorEl = document.getElementById('form-error')!;
     errorEl.classList.add('hidden');
-    if (!jmeno) {
+    if (!jmeno || !email) {
       errorEl.textContent = errorEl.dataset.errorRequired || '';
       errorEl.classList.remove('hidden');
       return;
