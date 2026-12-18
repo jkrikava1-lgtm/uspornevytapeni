@@ -73,4 +73,17 @@ import data from '../../data/ovladani-systemu.json';
       <a href="/poptavka" class="inline-flex items-center justify-center px-6 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-md transition-colors">{data.cta_button}</a>
     </div>
   </section>
+
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": data.questions.map((q: { question: string; answer: string; answer2?: string }) => ({
+      "@type": "Question",
+      "name": q.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": (q.answer + (q.answer2 ? ' ' + q.answer2 : '')).replace(/<[^>]+>/g, '')
+      }
+    }))
+  })} />
 </Layout>

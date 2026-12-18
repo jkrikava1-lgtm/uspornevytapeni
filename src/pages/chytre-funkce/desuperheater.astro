@@ -63,4 +63,31 @@ import data from '../../data/desuperheater.json';
       <a href="/poptavka" class="inline-flex items-center justify-center px-6 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-md transition-colors">{data.cta_button}</a>
     </div>
   </section>
+
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Co je desuperheater?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Desuperheater je zařízení, které využívá odpadní teplo z kompresoru tepelného čerpadla k ohřevu teplé užitkové vody. Při provozu kompresoru vzniká teplo, které by jinak bylo odvedeno ven – desuperheater ho zachytí a použije pro ohřev bojleru. V letním provozu (chlazení) ohřívá vodu jako vedlejší produkt s nulovou přídavnou spotřebou." }
+      },
+      {
+        "@type": "Question",
+        "name": "Kolik ušetří desuperheater ročně?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Průměrná roční úspora na ohřevu teplé vody je 5 000–10 000 Kč. Pořizovací příplatek za desuperheater je 15 000–25 000 Kč, takže návratnost je 2–5 let. V letním provozu (chlazení) je ohřev teplé vody prakticky zdarma." }
+      },
+      {
+        "@type": "Question",
+        "name": "Na která tepelná čerpadla Master Therm je desuperheater dostupný?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Desuperheater je volitelnou součástí vybraných modelů Master Therm. Doporučujeme ho u každé novostavby a instalace se zemním vrtem nebo kolektorem, kde je výhodný celoroční provoz. Konkrétní dostupnost pro váš případ upřesníme při návrhu." }
+      },
+      {
+        "@type": "Question",
+        "name": "Funguje desuperheater i v zimě?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Desuperheater pracuje při každém provozu kompresoru, tedy i v zimě při topení. Ohřev vody má přednost, ale intenzita je nižší než v létě, kdy čerpadlo chladí. Plnohodnotný přínos je hlavně v letním provozu, kdy ohřev TUV vychází prakticky zdarma." }
+      }
+    ]
+  })} />
 </Layout>

@@ -1,0 +1,179 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import mesta from '../../data/mesta.json';
+
+export function getStaticPaths() {
+  return mesta.map(m => ({ params: { mesto: m.slug }, props: { mesto: m } }));
+}
+
+const { mesto } = Astro.props;
+const metaTitle = `Tepelné čerpadlo ${mesto.nazev} – montáž na klíč, cena 2026`;
+const metaDescription = `Montáž tepelného čerpadla v ${mesto.nazev4} a okolí. Vzduch-voda od 239 900 Kč, dotace NZÚ, záruka 7 let. ${mesto.poznamka}`;
+---
+
+<Layout
+  title={metaTitle}
+  description={metaDescription}
+  titleSuffix="Úsporné vytápění s.r.o."
+>
+  <!-- Hero -->
+  <section class="pt-28 pb-14 lg:pt-32 lg:pb-16 bg-gradient-to-b from-navy-900 to-navy-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center gap-2 text-xs text-navy-300 mb-6">
+        <a href="/" class="hover:text-white">Úvod</a>
+        <span>/</span>
+        <span class="text-navy-100">Tepelné čerpadlo {mesto.nazev}</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-5 leading-tight">
+        Tepelné čerpadlo {mesto.nazev}<br class="hidden sm:block" />
+        <span class="text-brand-400"> – montáž na klíč</span>
+      </h1>
+      <p class="text-lg text-navy-100 max-w-2xl mb-8">
+        Navrhujeme, dodáváme a servisujeme tepelná čerpadla v {mesto.oblasti}. Sídlíme v Jičíně ({mesto.vzdalenost}), pracujeme po celé ČR.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="/poptavka" class="inline-flex items-center justify-center px-7 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl transition-colors">
+          Nezávazná poptávka zdarma
+        </a>
+        <a href="/cenova-kalkulace" class="inline-flex items-center justify-center px-7 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-xl transition-colors border border-white/20">
+          Kalkulace ceny online
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proč my -->
+  <section class="py-14 lg:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl lg:text-3xl font-extrabold text-charcoal-900 mb-10">
+        Montáž tepelného čerpadla v {mesto.nazev4}
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+        <div class="space-y-5 text-charcoal-600 leading-relaxed">
+          <p>
+            Tepelná čerpadla instalujeme od roku 2006. Za tu dobu jsme dokončili více než 439 instalací po celé České republice, včetně {mesto.oblasti}. Jako autorizovaný partner <strong class="text-charcoal-900">Master Therm</strong> dodáváme výhradně inverterová čerpadla s deseti lety zkušeností.
+          </p>
+          <p>
+            Každá instalace v {mesto.nazev4} probíhá na klíč – od prvního návrhu po předání domu. Zahrnuje návrh systému, dodávku, montáž, elektroinstalaci, uvedení do provozu a vyřízení dotace z programu Nová zelená úsporám.
+          </p>
+          <p>
+            {mesto.poznamka}
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          {[
+            { cislo: '439+', popis: 'dokončených instalací' },
+            { cislo: '20 let', popis: 'autorizovaný partner Master Therm' },
+            { cislo: '7 let', popis: 'záruka na celé čerpadlo' },
+            { cislo: '2–5 dní', popis: 'montáž vzduch-voda' },
+          ].map(item => (
+            <div class="bg-gray-50 rounded-2xl p-5 border border-gray-100">
+              <div class="text-2xl font-extrabold text-brand-500 mb-1">{item.cislo}</div>
+              <div class="text-sm text-charcoal-500">{item.popis}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Typy -->
+  <section class="bg-gray-50 py-14 lg:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-extrabold text-charcoal-900 mb-8">Jaký typ tepelného čerpadla vám sedí?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          {
+            href: '/tepelna-cerpadla/vzduch-voda',
+            nazev: 'Vzduch-voda',
+            cena: 'od 239 900 Kč',
+            popis: 'Nejčastější volba – žádné zemní práce, montáž 2–5 dní. Vhodné pro 95 % domů.',
+            tag: 'Nejpopulárnější',
+          },
+          {
+            href: '/tepelna-cerpadla/zeme-voda',
+            nazev: 'Země-voda',
+            cena: 'od 336 000 Kč',
+            popis: 'Vyšší účinnost díky stálé teplotě vrtu nebo kolektoru. Ideální pro pozemky 400+ m².',
+            tag: 'Nejúspornější',
+          },
+          {
+            href: '/tepelna-cerpadla/voda-voda',
+            nazev: 'Voda-voda',
+            cena: 'od 295 900 Kč',
+            popis: 'Nejvyšší COP ze všech typů. Podmínkou jsou dvě studny a hydrogeologický průzkum.',
+            tag: 'Nejvyšší COP',
+          },
+        ].map(typ => (
+          <a href={typ.href} class="group bg-white rounded-2xl p-6 border border-gray-200 hover:border-brand-300 hover:shadow-lg transition-all block">
+            <span class="inline-block text-xs font-semibold text-brand-500 bg-brand-50 px-2.5 py-1 rounded-full mb-3">{typ.tag}</span>
+            <h3 class="text-lg font-extrabold text-charcoal-900 mb-1 group-hover:text-brand-600 transition-colors">{typ.nazev}</h3>
+            <p class="text-sm font-semibold text-brand-500 mb-3">{typ.cena}</p>
+            <p class="text-sm text-charcoal-500 leading-relaxed">{typ.popis}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Dotace + cena -->
+  <section class="py-14 lg:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div>
+          <h2 class="text-xl font-extrabold text-charcoal-900 mb-4">Dotace NZÚ 2026</h2>
+          <p class="text-charcoal-600 leading-relaxed mb-4">
+            Na tepelné čerpadlo v {mesto.nazev4} lze získat <strong class="text-charcoal-900">bezúročný úvěr až 400 000 Kč</strong> z programu Nová zelená úsporám (RPSN 0 %). Zranitelné domácnosti mohou čerpat přímou dotaci NZÚ Light až 150 000 Kč bez splácení.
+          </p>
+          <a href="/dotace" class="text-brand-500 font-semibold hover:text-brand-600 underline underline-offset-2 text-sm">Přehled dotací a podmínek →</a>
+        </div>
+        <div>
+          <h2 class="text-xl font-extrabold text-charcoal-900 mb-4">Kolik tepelné čerpadlo stojí?</h2>
+          <p class="text-charcoal-600 leading-relaxed mb-4">
+            Kompletní instalace na klíč v {mesto.nazev4} začíná od 239 900 Kč (vzduch-voda). Přesnou cenu spočítáme zdarma po konzultaci – záleží na tepelné ztrátě domu, stávajícím topném systému a požadavcích na chlazení.
+          </p>
+          <a href="/cena" class="text-brand-500 font-semibold hover:text-brand-600 underline underline-offset-2 text-sm">Přehled cen tepelných čerpadel →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-navy-900 py-14">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl font-extrabold text-white mb-4">Chcete tepelné čerpadlo v {mesto.nazev4}?</h2>
+      <p class="text-navy-200 mb-8">Poptávka je zdarma a nezávazná. Ozveme se do 24 hodin, navrhneme systém a sdělíme orientační cenu.</p>
+      <a href="/poptavka" class="inline-flex items-center justify-center px-8 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl transition-colors">
+        Odeslat poptávku
+      </a>
+    </div>
+  </section>
+
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": `Montáž tepelného čerpadla ${mesto.nazev}`,
+    "description": metaDescription,
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "Úsporné vytápění s.r.o.",
+      "url": "https://uspornevytapeni.cz",
+      "telephone": "+420777724573",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Dělnická 395",
+        "addressLocality": "Jičín",
+        "postalCode": "506 01",
+        "addressCountry": "CZ"
+      }
+    },
+    "areaServed": { "@type": "City", "name": mesto.nazev },
+    "serviceType": "Instalace tepelného čerpadla",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "CZK",
+      "price": "239900",
+      "priceSpecification": { "@type": "PriceSpecification", "minPrice": "239900", "priceCurrency": "CZK" }
+    }
+  })} />
+</Layout>

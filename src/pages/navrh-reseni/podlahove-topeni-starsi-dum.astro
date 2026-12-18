@@ -188,4 +188,31 @@ import data from '../../data/podlahove-topeni-starsi-dum.json';
     krome="/navrh-reseni/podlahove-topeni-starsi-dum"
   />
 
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Jak doinstalovat podlahové topení ve starém domě bez bourání podlahy?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Existují dvě cesty bez bourání: suchý systém (systémová izolační deska s hliníkovým plechem pokládaná přímo na stávající podlahu, celková výška 53 mm) nebo Spider (samolepicí deska 22 mm + samonivelační zálivka, výška od 27 mm). Obě varianty nevyžadují mokrý proces – suchý systém se přikryje sádrovláknitou deskou, Spider zalije samonivelační hmotou." }
+      },
+      {
+        "@type": "Question",
+        "name": "Jaká je minimální stavební výška podlahového topení ve starém domě?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Nejnižší systém Spider má stavební výšku od 27 mm (deska 22 mm + min. 5 mm zálivky). Suchý systém zabere 53 mm. Klasická cesta s vybouráním podlahy a novou skladbou počítá s 15–21 cm." }
+      },
+      {
+        "@type": "Question",
+        "name": "Musí být tepelná izolace pod podlahovým topením v rekonstrukci?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Záleží na tom, co je pod podlahou. Podlaha na zemní desce tepelnou izolaci mít musí – bez ní odchází teplo do zeminy. Podlaha v patře nad vytápěným prostorem izolaci nepotřebuje, teplo co projde dolů z domu neuteče. Norma ČSN EN 1264-4 klade požadavky na tepelný odpor podkladu v obou případech." }
+      },
+      {
+        "@type": "Question",
+        "name": "Jde podlahové topení doinstalovat v patře?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ano. V patře nad vytápěným prostorem odpadá nutnost tepelné izolace, takže skladba je o 6–10 cm nižší než na zemní desce. Suchý systém i Spider jsou lehké a hodí se i na dřevěné stropy." }
+      }
+    ]
+  })} />
+
 </Layout>

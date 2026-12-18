@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "hradec-kralove",
+    "nazev": "Hradec Králové",
+    "nazev4": "Hradci Králové",
+    "nazev2": "Hradce Králové",
+    "kraj": "Královéhradecký kraj",
+    "vzdalenost": "35 km od Jičína",
+    "poznamka": "Největší město Královéhradeckého kraje. Instalujeme tepelná čerpadla v Hradci Králové a okolí – Pardubicko, Rychnovsko, Náchodsko.",
+    "oblast": "Hradec Králové a Královéhradecký kraj"
+  },
+  {
+    "slug": "mlada-boleslav",
+    "nazev": "Mladá Boleslav",
+    "nazev4": "Mladé Boleslavi",
+    "nazev2": "Mladé Boleslavi",
+    "kraj": "Středočeský kraj",
+    "vzdalenost": "45 km od Jičína",
+    "poznamka": "Průmyslový region se silnou poptávkou po úsporném vytápění. Pokrýváme Mladoboleslavsko, Mělnicko i Nymbursko.",
+    "oblast": "Mladá Boleslav a Středočeský kraj"
+  },
+  {
+    "slug": "liberec",
+    "nazev": "Liberec",
+    "nazev4": "Liberci",
+    "nazev2": "Liberce",
+    "kraj": "Liberecký kraj",
+    "vzdalenost": "65 km od Jičína",
+    "poznamka": "Podkrkonoší a Jizerské hory. Chladnější klimatické podmínky zvyšují výhodnost tepelného čerpadla oproti plynu.",
+    "oblast": "Liberec a Liberecký kraj"
+  },
+  {
+    "slug": "jicin",
+    "nazev": "Jičín",
+    "nazev4": "Jičíně",
+    "nazev2": "Jičína",
+    "kraj": "Královéhradecký kraj",
+    "vzdalenost": "naše sídlo",
+    "poznamka": "Jsme přímo z Jičína. Montáže v Jičíně a okolí – Sobotka, Nová Paka, Hořice, Kopidlno – jsou naší domovskou oblastí.",
+    "oblast": "Jičín a Jičínsko"
+  },
+  {
+    "slug": "pardubice",
+    "nazev": "Pardubice",
+    "nazev4": "Pardubicích",
+    "nazev2": "Pardubic",
+    "kraj": "Pardubický kraj",
+    "vzdalenost": "60 km od Jičína",
+    "poznamka": "Pardubický kraj a okolí. Pokrýváme celé Pardubicko včetně Chrudimska a Svitavska.",
+    "oblast": "Pardubice a Pardubický kraj"
+  }
+]
