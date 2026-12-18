@@ -37,4 +37,4 @@ Renovační pas je povinnou přílohou žádosti a zranitelným domácnostem ho 
 
 ---
 
-Chcete vědět, na co máte nárok? [Zeptejte se nás](/poptavka) - poradíme zdarma.
+Kompletní přehled výší dotací a podmínek najdete na stránce [dotace na tepelné čerpadlo](/dotace). Chcete vědět, na co konkrétně máte nárok? [Zeptejte se nás](/poptavka) - poradíme zdarma.

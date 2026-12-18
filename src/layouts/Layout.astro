@@ -14,9 +14,10 @@ interface Props {
    *  Googlu (~60 znaků). Stránky s domluveným zněním titulku posílají site.name. */
   titleSuffix?: string;
   heroImg?: string;
+  ogType?: string;
 }
 
-const { title, description = 'Tepelná čerpadla a úsporné vytápění. Navrhujeme, dodáváme a servisujeme systémy na míru.', breadcrumbs, simpleNav = false, ctaHref = '/poptavka', titleSuffix = site.name_short, heroImg } = Astro.props;
+const { title, description = 'Tepelná čerpadla a úsporné vytápění. Navrhujeme, dodáváme a servisujeme systémy na míru.', breadcrumbs, simpleNav = false, ctaHref = '/poptavka', titleSuffix = site.name_short, heroImg, ogType = 'website' } = Astro.props;
 const breadcrumbSchema = breadcrumbs ? {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -63,7 +64,7 @@ const navGroups = [
     <title>{title} | {titleSuffix}</title>
     <link rel="canonical" href={canonicalURL} />
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={`${title} | ${titleSuffix}`} />
     <meta property="og:description" content={description} />
@@ -92,10 +93,13 @@ const navGroups = [
         "addressCountry": "CZ"
       },
       "foundingDate": "2006",
-      "areaServed": {
-        "@type": "Country",
-        "name": "Česká republika"
-      },
+      "areaServed": [
+        { "@type": "Country", "name": "Česká republika" },
+        { "@type": "City", "name": "Jičín" },
+        { "@type": "AdministrativeArea", "name": "Královéhradecký kraj" },
+        { "@type": "AdministrativeArea", "name": "Liberecký kraj" },
+        { "@type": "AdministrativeArea", "name": "Středočeský kraj" }
+      ],
       "priceRange": "$$",
       "image": "https://uspornevytapeni.cz/images/hero/boxairy-strecha.webp",
       "knowsAbout": [

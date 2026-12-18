@@ -19,6 +19,7 @@ const formatDate = (d: Date) => d.toLocaleDateString('cs-CZ', { day: 'numeric', 
   title={post.data.title}
   description={post.data.description}
   breadcrumbs={[{ label: 'Poradna', href: '/blog' }, { label: post.data.title, href: `/blog/${slug}` }]}
+  ogType="article"
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
