@@ -1,6 +1,6 @@
 ---
 title: "Tepelné čerpadlo vzduch-voda: cena, instalace a provoz"
-description: "Tepelné čerpadlo vzduch-voda od 239 900 Kč s montáží. Jak probíhá instalace, kolik stojí provoz a kdy se investice vrátí. Reálná čísla z praxe."
+description: "Jak probíhá instalace tepelného čerpadla vzduch-voda, kolik stojí provoz a kdy se investice vrátí. Průvodce z praxe s reálnými čísly z 439 instalací."
 pubDate: 2026-06-15
 author: "Jakub Křikava"
 category: "Průvodce"
