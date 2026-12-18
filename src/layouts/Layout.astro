@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import site from '../data/site.json';
+import mesta from '../data/mesta.json';
 
 interface Props {
   title: string;
@@ -761,7 +762,16 @@ const navGroups = [
           </div>
         </div>
 
-        <div class="mt-12 pt-8 border-t border-navy-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-navy-200">
+        <div class="mt-10 pt-8 border-t border-navy-800">
+          <p class="text-xs font-bold text-white uppercase tracking-wider mb-3">Kde pracujeme</p>
+          <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-navy-100">
+            {mesta.map(m => (
+              <a href={`/tepelne-cerpadlo/${m.slug}/`} class="hover:text-white transition-colors">{m.nazev}</a>
+            ))}
+          </div>
+        </div>
+
+        <div class="mt-8 pt-8 border-t border-navy-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-navy-200">
           {/* barvu je nutné zapsat: základní pravidlo p{color} přebíjí dědění z rodiče */}
           <p class="text-navy-200">{site.footer_copyright}</p>
           <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
