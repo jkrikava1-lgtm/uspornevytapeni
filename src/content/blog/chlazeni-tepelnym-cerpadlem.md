@@ -1,6 +1,6 @@
 ---
-title: "Chlazení tepelným čerpadlem - jak funguje a co je potřeba"
-description: "Máte tepelné čerpadlo? Pak máte i chlazení, stačí ho objednat. Podlahovým systémem, nebo fancoily - jak se liší, co obnášejí a na co si dát pozor."
+title: "Chlazení podlahou tepelným čerpadlem – zkušenosti a jak to funguje"
+description: "Máte tepelné čerpadlo a podlahové topení? Pak máte i chlazení podlahou – stačí ho objednat. Jak funguje, kolik stupňů odvede a na co si dát pozor."
 pubDate: 2026-07-01
 author: "Jakub Křikava"
 category: "Návrh řešení"

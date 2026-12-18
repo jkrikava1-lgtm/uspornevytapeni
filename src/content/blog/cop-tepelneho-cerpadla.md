@@ -1,6 +1,6 @@
 ---
-title: "COP tepelného čerpadla - co to je a proč záleží"
-description: "COP (topný faktor) říká, kolik tepla čerpadlo vyrobí z 1 kWh elektřiny. Čím vyšší, tím levnější provoz. Jak číst COP, co je SCOP a na co si dát pozor u výrobců."
+title: "Co je COP tepelného čerpadla – topný faktor a proč záleží"
+description: "Co je COP (topný faktor)? Říká, kolik tepla čerpadlo vyrobí z 1 kWh elektřiny. Čím vyšší, tím levnější provoz. Jak číst COP, co je SCOP a na co si dát pozor u výrobců."
 pubDate: 2026-05-20
 author: "Jakub Křikava"
 category: "Průvodce"
