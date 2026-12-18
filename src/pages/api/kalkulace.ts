@@ -114,5 +114,30 @@ export async function POST({ request }: { request: Request }) {
     return Response.json({ error: 'Email send failed' }, { status: 500 });
   }
 
+  // Server-side GA4 Measurement Protocol – nezávisí na cookie souhlasu
+  const gaMeasurementId = import.meta.env.GA_MEASUREMENT_ID;
+  const gaApiSecret = import.meta.env.GA_API_SECRET;
+  if (gaMeasurementId && gaApiSecret) {
+    try {
+      await fetch(`https://www.google-analytics.com/mp/collect?measurement_id=${gaMeasurementId}&api_secret=${gaApiSecret}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          client_id: `server.${Date.now()}`,
+          events: [{
+            name: 'kalkulace_odeslana',
+            params: {
+              typ_tc:         data.typ_tc         ?? '',
+              typ_objektu:    data.typ_objektu    ?? '',
+              tepelna_ztrata: data.tepelna_ztrata ?? '',
+              topny_system:   data.topny_system   ?? '',
+              model:          modelName           || '',
+            },
+          }],
+        }),
+      });
+    } catch { /* tracking failure nesmí blokovat odpověď */ }
+  }
+
   return Response.json({ success: true });
 }
