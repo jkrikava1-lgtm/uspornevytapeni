@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import hp from '../data/homepage.json';
 import site from '../data/site.json';
+import SunBeeBox from '../components/SunBeeBox.astro';
 
 const whyUsIcons = [
   'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
@@ -285,6 +286,12 @@ const maxChart = Math.max(...hp.chart_items.map(i => i.value));
       </div>
     </div>
   </section>
+
+  <!-- SUN BEE -->
+  <SunBeeBox
+    title="Máte i fotovoltaiku? Propojte ji s topením pomocí sun bee"
+    text="Topení děláme přes 20 let a víme, jak řízení nastavit, aby byl dům komfortní a co nejúspornější. Tyhle zkušenosti jsme vložili do systému sun bee: přebytky ze slunce ukládá jako teplo v domě a v bojleru, místo aby levně odcházely do sítě."
+  />
 
   <!-- TYPY TČ -->
   <section class="bg-navy-700 py-12">
