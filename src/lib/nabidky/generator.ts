@@ -118,9 +118,23 @@ function fmtRozmery(r: string): string {
   return nums.map(n => Number(n).toLocaleString('cs-CZ')).join(' × ') + ' mm';
 }
 
-function today(): string {
-  const d = new Date();
-  return `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}`;
+/** Dnešní datum v Česku jako RRRR-MM-DD (server běží v UTC). */
+export function dnesISO(): string {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Prague' }).format(new Date());
+}
+
+const PLATNOST_DNI = 7;
+
+/** Texty Datum a Platnost. Starší odkazy z e-mailů datum v sobě nemají, u nich se odkážeme na e-mail. */
+function datumPlatnost(vytvoreno?: string): { datum: string; platnost: string } {
+  const od = new Date(`${vytvoreno}T00:00:00Z`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(vytvoreno ?? '') || isNaN(od.getTime())) {
+    return { datum: 'podle data e-mailu', platnost: `${PLATNOST_DNI} dní od zaslání e-mailu` };
+  }
+  const cz = (d: Date) => `${d.getUTCDate()}. ${d.getUTCMonth() + 1}. ${d.getUTCFullYear()}`;
+  const konec = new Date(od.getTime() + PLATNOST_DNI * 86400000);
+  const skoncila = konec.toISOString().slice(0, 10) < dnesISO();
+  return { datum: cz(od), platnost: skoncila ? `skončila ${cz(konec)}` : `${PLATNOST_DNI} dní (do ${cz(konec)})` };
 }
 
 // ── ASSETS ──────────────────────────────────────────────────────
@@ -143,6 +157,7 @@ export interface KalkulaceInput {
   ohrev_tuv: string;   // 'Ano' | 'Ne'
   topny_system: string; // 'Podlahové topení' | 'Radiátory' | 'Více topných okruhů'
   tepelna_ztrata: string; // '10 kW' | 'Nevím'
+  datum?: string;      // datum vytvoření RRRR-MM-DD; chybí jen u starších odkazů z e-mailů
   toolbar?: boolean;   // zobrazit tlačítko Tisk/PDF (default: true)
 }
 
@@ -248,7 +263,8 @@ function headerHtml(logo: string): string {
 <div class="top-row"><div class="nabidka-heading"><h1>Předběžná cenová nabídka na tepelné čerpadlo Master Therm</h1></div></div>`;
 }
 
-function footerHtml(datum: string, podpis: string, razitko: string, poznamka: string): string {
+function footerHtml(vytvoreno: string | undefined, podpis: string, razitko: string, poznamka: string): string {
+  const { datum, platnost } = datumPlatnost(vytvoreno);
   return `<p class="poznamka ed"><strong>Cenová nabídka je předběžná a bude upřesněna po osobní návštěvě instalace.</strong> ${poznamka}</p>
 <div class="footer-grid">
   <div class="footer-item"><h3>Servis</h3><p>Záruční i pozáruční servis zajišťuje firma Master Therm.</p></div>
@@ -259,7 +275,7 @@ function footerHtml(datum: string, podpis: string, razitko: string, poznamka: st
 <div class="meta-tbl-row">
   <div class="meta-tbl">
     <div class="meta-row"><span class="lbl">Datum:</span><span class="val e">${datum}</span></div>
-    <div class="meta-row"><span class="lbl">Platnost nabídky:</span><span class="val">7 dní</span></div>
+    <div class="meta-row"><span class="lbl">Platnost nabídky:</span><span class="val">${platnost}</span></div>
   </div>
 </div>
 <div class="podpis-row">
@@ -385,7 +401,7 @@ ${headerHtml(logo)}
   <tr class="sum-bez"><td colspan="2">CELKEM BEZ DPH</td><td>${fmt(total)}&thinsp;Kč</td></tr>
   <tr class="sum-dph"><td colspan="2">CELKEM S DPH 12&thinsp;%</td><td>${fmt(totalDph)}&thinsp;Kč</td></tr>
 </tbody></table>
-${footerHtml(today(), podpis, razitko, poznamka)}`;
+${footerHtml(input.datum, podpis, razitko, poznamka)}`;
 
   return htmlShell(`Nabídka – ${modelName}`, body, toolbar);
 }
@@ -462,7 +478,7 @@ ${headerHtml(logo)}
   <tr class="sum-bez"><td colspan="2">CELKEM BEZ DPH</td><td>${fmt(total)}&thinsp;Kč</td></tr>
   <tr class="sum-dph"><td colspan="2">CELKEM S DPH 12&thinsp;%</td><td>${fmt(totalDph)}&thinsp;Kč</td></tr>
 </tbody></table>
-${footerHtml(today(), podpis, razitko, poznamka)}`;
+${footerHtml(input.datum, podpis, razitko, poznamka)}`;
 
   return htmlShell(`Nabídka – ${modelName}`, body, toolbar);
 }

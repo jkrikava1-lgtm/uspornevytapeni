@@ -1,7 +1,7 @@
 export const prerender = false;
 
 import nodemailer from 'nodemailer';
-import { generateNabidka } from '../../lib/nabidky/generator';
+import { generateNabidka, dnesISO } from '../../lib/nabidky/generator';
 
 export async function POST({ request }: { request: Request }) {
   const data = await request.json();
@@ -24,6 +24,7 @@ export async function POST({ request }: { request: Request }) {
       ohrev_tuv:      data.ohrev_tuv      ?? 'Ne',
       topny_system:   data.topny_system   ?? 'Podlahové topení',
       tepelna_ztrata: data.tepelna_ztrata ?? '10 kW',
+      datum:          dnesISO(), // uloží se do odkazu, aby nabídka neměnila datum při každém otevření
     };
     modelName  = generateNabidka(params).modelName;
     const d    = Buffer.from(JSON.stringify(params)).toString('base64url');
