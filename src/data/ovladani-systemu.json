@@ -1,8 +1,8 @@
 {
-  "meta_title": "Ovládání systému s tepelným čerpadlem",
-  "meta_description": "Jak se ovládá tepelné čerpadlo Master Therm? Terminál PGDx, ekvitermní regulace, zónové vytápění, ohřev bojleru.",
-  "hero_title": "Ovládání systému s tepelným čerpadlem",
-  "hero_subtitle": "Jak vlastně budu tepelné čerpadlo ovládat? Ekvitermní regulace, prostorový termostat, zónové řízení - vše přes terminál PGDx.",
+  "meta_title": "Ovládání tepelného čerpadla: jak na to doma i z mobilu",
+  "meta_description": "Ovládání tepelného čerpadla jednoduše: teplotu měníte šipkou na termostatu nebo z mobilu, o zbytek se postará ekvitermní regulace. Podívejte se, jak to funguje.",
+  "hero_title": "Ovládání tepelného čerpadla",
+  "hero_subtitle": "Teplotu změníte šipkou na termostatu nebo v mobilu. O zbytek se postará ekvitermní regulace.",
   "intro_headline": "Jak vlastně budu tepelné čerpadlo ovládat?",
   "intro_text": "Regulaci tepelného čerpadla budete ovládat přes terminál - displej, který je u všech tepelných čerpadel Master Therm stejný. Tento terminál je buď přímo v tepelném čerpadle nebo na zdi v interiéru. Ovládací terminál je označen jako <strong class=\"text-charcoal-900\">PGDx</strong>.",
   "intro_image_src": "/images/pgdx-terminal.webp",
@@ -38,6 +38,14 @@
     {
       "question": "Jak se ohřívá bojler?",
       "answer": "Ohřev vody v bojleru má přednost před topením či chlazením. Jakmile poklesne teplota vody v bojleru, regulace tepelného čerpadla vypne topné (chladící) okruhy a naplno topí do bojleru. Jakmile se v bojleru dosáhne požadované teploty (tu si nastavujete vy), vrátí se tepelné čerpadlo zpět k vytápění (chlazení)."
+    },
+    {
+      "question": "Jde tepelné čerpadlo ovládat přes internet?",
+      "answer": "Ano. Tepelná čerpadla Master Therm mají připojení k internetu ve standardní výbavě, teplotu tak změníte z mobilu nebo počítače odkudkoliv. Podrobnosti najdete na stránce <a href=\"/chytre-funkce/online-ovladani/\" class=\"text-brand-600 font-semibold underline\">Ovládání tepelného čerpadla přes internet</a>."
+    },
+    {
+      "question": "Může se tepelné čerpadlo řídit samo podle fotovoltaiky?",
+      "answer": "Ano, s naším systémem <a href=\"https://sunbee.cz\" target=\"_blank\" rel=\"noopener\" class=\"text-brand-600 font-semibold underline\">sun bee pro chytré řízení fotovoltaiky a tepelného čerpadla</a>. Když má střecha přebytky, čerpadlo mírně přitopí nebo ohřeje vodu v bojleru. Topení, fotovoltaiku, baterii i nabíjení auta pak vidíte v jedné aplikaci."
     }
   ],
   "cta_headline": "Chcete systém ovládání vysvětlit osobně?",

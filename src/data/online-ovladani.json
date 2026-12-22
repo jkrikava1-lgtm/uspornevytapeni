@@ -1,7 +1,7 @@
 {
-  "meta_title": "Online ovládání tepelného čerpadla",
-  "meta_description": "Ovládejte tepelné čerpadlo přes internet z mobilu nebo počítače. Vzdálený přístup, monitoring spotřeby, nastavení programu odkudkoliv.",
-  "hero_title": "Online ovládání přes internet",
+  "meta_title": "Ovládání tepelného čerpadla přes internet a mobil",
+  "meta_description": "Dálkové ovládání tepelného čerpadla z mobilu nebo počítače: teplota, týdenní program, spotřeba i hlášení poruch. U Master Therm v ceně, bez měsíčních poplatků.",
+  "hero_title": "Ovládání tepelného čerpadla přes internet",
   "hero_subtitle": "Nastavte teplotu z kanceláře, z dovolené, odkudkoliv. Ve vašem domě bude teplo přesně tehdy, kdy to potřebujete.",
   "intro_label": "Vzdálený přístup",
   "intro_headline": "Plná kontrola z telefonu",
@@ -27,7 +27,7 @@
     },
     {
       "icon": "📊",
-      "text": "Načítání dat kažých 60 sekund"
+      "text": "Načítání dat každých 60 sekund"
     },
     {
       "icon": "📅",
