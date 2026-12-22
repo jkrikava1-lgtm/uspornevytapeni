@@ -181,7 +181,8 @@ body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10pt; color: #1a1a
 @media print { .toolbar { display: none; } }
 .header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 4px; margin-bottom: 6px; border-bottom: 2px solid #C41E2A; }
 .header img.logo { height: 50px; }
-.header-right { text-align: right; font-size: 9pt; color: #444; line-height: 1.65; }
+.header-right { text-align: right; font-size: 9pt; color: #444; line-height: 1.35; }
+.header-zapis { font-size: 7.5pt; color: #666; }
 .top-row { margin-bottom: 7px; padding-bottom: 7px; border-bottom: 2px solid #1B3A5C; text-align: center; }
 .nabidka-heading h1 { font-size: 14pt; font-weight: 800; color: #1B3A5C; line-height: 1.2; letter-spacing: -.01em; }
 .spec-blok { display: flex; gap: 12px; margin-bottom: 6px; }
@@ -242,7 +243,7 @@ ${toolbar ? '<div class="toolbar"><button class="btn-print" onclick="window.prin
 function headerHtml(logo: string): string {
   return `<div class="header">
   <img class="logo" src="data:image/png;base64,${logo}" alt="Úsporné vytápění">
-  <div class="header-right">Dělnická 395, 506 01 Jičín &middot; IČ: 28783115 &middot; DIČ: CZ28783115<br>777 724 573 &middot; info@uspornevytapeni.cz &middot; www.uspornevytapeni.cz</div>
+  <div class="header-right">Dělnická 395, 506 01 Jičín &middot; IČ: 28783115 &middot; DIČ: CZ28783115<br>777 724 573 &middot; info@uspornevytapeni.cz &middot; www.uspornevytapeni.cz<br><span class="header-zapis">Zapsáno v obchodním rejstříku u Krajského soudu v Hradci Králové, oddíl C, vložka 27087</span></div>
 </div>
 <div class="top-row"><div class="nabidka-heading"><h1>Předběžná cenová nabídka na tepelné čerpadlo Master Therm</h1></div></div>`;
 }
